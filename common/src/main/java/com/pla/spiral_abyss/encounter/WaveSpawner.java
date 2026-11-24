@@ -91,12 +91,14 @@ public final class WaveSpawner {
                             entry.category() == MobCategory.BOSS);
                     if (MobCatalog.bossOptions(entry.id()).hideBossBar())
                         AbyssPlatform.data(mob).putBoolean(BossHealthBars.HIDE_BOSS_BAR_TAG, true);
-                    if (endlessWave > 0) WaveScaling.applyEndless(mob, endlessWave, entry.category(), partyScale);
-                    else WaveScaling.apply(mob, floor, entry.category(), entry.id(), partyScale, scaling);
                     if (!place(level, mob, center)) throw new IllegalStateException("No safe spawn position for " + entry.id());
                     if (mob instanceof Mob ai) ai.setTarget(target);
                     QliphothEncounters.prepare(mob, center);
                     if (!level.addFreshEntity(mob)) throw new IllegalStateException("Spawn rejected for " + entry.id());
+                    // Join callbacks may still initialize native attributes (e.g. Savage Ender
+                    // Dragon's base health). Scale once, after those callbacks, before any tick.
+                    if (endlessWave > 0) WaveScaling.applyEndless(mob, endlessWave, entry.category(), partyScale);
+                    else WaveScaling.apply(mob, floor, entry.category(), entry.id(), partyScale, scaling);
                     WaveAllies.add(mob);
                 }
             }
