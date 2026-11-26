@@ -21,6 +21,7 @@
     "FinalizeSpawnMixin"
   ],
   "client": [
+    "client.AbyssSkyMixin",
     "client.PortalPresentationMixin",
     "client.PortalHandMixin"
   ],
