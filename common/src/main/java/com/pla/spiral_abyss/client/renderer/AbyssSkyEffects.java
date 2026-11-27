@@ -4,6 +4,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import com.pla.spiral_abyss.SpiralAbyss;
+import dev.architectury.platform.Platform;
+import net.irisshaders.iris.api.v0.IrisApi;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.*;
@@ -18,6 +20,7 @@ import org.joml.Matrix4f;
 public final class AbyssSkyEffects extends DimensionSpecialEffects {
     public static final ResourceLocation ID = new ResourceLocation(SpiralAbyss.MOD_ID, "spiral_abyss");
     private static final ResourceLocation TEXTURE = new ResourceLocation(SpiralAbyss.MOD_ID, "textures/environment/galaxy_blue.png");
+    private static final boolean HAS_SHADER_LOADER = Platform.isModLoaded("oculus") || Platform.isModLoaded("iris");
     // Atlas order: bottom, top, south, west, north, east. Each quad faces the cube's interior.
     private static final float[][][] FACES = {
             {{-1,-1,-1}, {-1,-1,1}, {1,-1,1}, {1,-1,-1}},
@@ -28,11 +31,17 @@ public final class AbyssSkyEffects extends DimensionSpecialEffects {
             {{1,1,-1}, {1,-1,-1}, {1,-1,1}, {1,1,1}}
     };
     public AbyssSkyEffects() { super(Float.NaN, false, SkyType.NONE, true, false); }
+    private static boolean shaderPackInUse() {
+        return HAS_SHADER_LOADER && IrisApi.getInstance().isShaderPackInUse();
+    }
+    @Override public SkyType skyType() { return shaderPackInUse() ? SkyType.NORMAL : super.skyType(); }
+    @Override public float getCloudHeight() { return shaderPackInUse() ? OverworldEffects.CLOUD_LEVEL : super.getCloudHeight(); }
     @Override public Vec3 getBrightnessDependentFogColor(Vec3 color, float brightness) { return new Vec3(0.025, 0.045, 0.1); }
     @Override public boolean isFoggyAt(int x, int z) { return false; }
     @Override public float[] getSunriseColor(float time, float partialTick) { return null; }
     public boolean renderSky(ClientLevel level, int ticks, float partialTick, PoseStack pose,
                                        Camera camera, Matrix4f projection, boolean foggy, Runnable setupFog) {
+        if (shaderPackInUse()) return false;
         setupFog.run();
         if (foggy || camera.getFluidInCamera() != FogType.NONE
                 || (camera.getEntity() instanceof LivingEntity living
@@ -66,8 +75,6 @@ public final class AbyssSkyEffects extends DimensionSpecialEffects {
         }
         return true;
     }
-    public boolean renderClouds(ClientLevel level, int ticks, float partialTick, PoseStack pose,
-                                          double x, double y, double z, Matrix4f projection) { return true; }
     public boolean renderSnowAndRain(ClientLevel level, int ticks, float partialTick, LightTexture light,
                                                double x, double y, double z) { return true; }
     public boolean tickRain(ClientLevel level, int ticks, Camera camera) { return true; }

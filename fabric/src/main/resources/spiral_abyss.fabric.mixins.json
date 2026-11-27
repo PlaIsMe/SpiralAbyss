@@ -19,6 +19,7 @@
     "ItemPlacementMixin"
   ],
   "client": [
+    "client.AbyssSkyMixin",
     "client.PortalPresentationMixin",
     "client.PortalHandMixin"
   ],

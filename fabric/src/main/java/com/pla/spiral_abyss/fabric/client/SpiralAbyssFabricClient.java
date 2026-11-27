@@ -52,21 +52,7 @@ public final class SpiralAbyssFabricClient implements ClientModInitializer {
                 BlockInit.ABYSS_GATE_HORIZONTAL.get(),
                 BlockInit.ABYSS_GATE_CURVE.get(),
                 BlockInit.ABYSS_GATE_ACTIVATE_BLOCK.get());
-        AbyssSkyEffects sky = new AbyssSkyEffects();
-        DimensionRenderingRegistry.registerDimensionEffects(AbyssSkyEffects.ID, sky);
-        DimensionRenderingRegistry.registerSkyRenderer(
-                AbyssDimension.LEVEL,
-                context ->
-                        sky.renderSky(
-                                context.world(),
-                                0,
-                                context.tickDelta(),
-                                context.matrixStack(),
-                                context.camera(),
-                                context.projectionMatrix(),
-                                false,
-                                () -> {}));
-        DimensionRenderingRegistry.registerCloudRenderer(AbyssDimension.LEVEL, context -> {});
+        DimensionRenderingRegistry.registerDimensionEffects(AbyssSkyEffects.ID, new AbyssSkyEffects());
         DimensionRenderingRegistry.registerWeatherRenderer(AbyssDimension.LEVEL, context -> {});
         ClientTickEvents.END_CLIENT_TICK.register(
                 client -> {
