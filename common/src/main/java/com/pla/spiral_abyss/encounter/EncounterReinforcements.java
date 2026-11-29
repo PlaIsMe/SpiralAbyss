@@ -73,7 +73,7 @@ public final class EncounterReinforcements {
                     || data.hasUUID("spiral_abyss_environment_owner")
                     || data.hasUUID("spiral_abyss_host") && !session.host().equals(data.getUUID("spiral_abyss_host"))
                     || mob instanceof ArenaInteractable
-                    || playerOwned(mob)
+                    || PlayerSpellSummons.marked(mob) || playerOwned(mob)
                     || mob instanceof OwnableEntity owned && owned.getOwnerUUID() != null
                         && !(owned.getOwner() instanceof Mob owner && session.controller().owns(owner))) continue;
             LivingEntity root = phases.get(AbyssRegistries.ENTITY_TYPES.getKey(mob.getType()));

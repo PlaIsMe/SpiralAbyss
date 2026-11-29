@@ -753,8 +753,8 @@
     },
     {
       "environment": ["minecraft:polished_blackstone_bricks", "minecraft:blackstone", "minecraft:deepslate_tiles"],
-      "decoration_environment": ["minecraft:gilded_blackstone"],
-      "decoration_placement": "surface",
+      "decoration_placement": "flat_room_box",
+      "decoration_environment": [],
       "decoration_chance": 0.015
     },
     {
@@ -776,8 +776,8 @@
     },
     {
       "environment": ["minecraft:obsidian", "minecraft:blackstone", "minecraft:polished_blackstone_bricks"],
+      "decoration_placement": "flat_room_box",
       "decoration_environment": [],
-      "decoration_placement": "surface",
       "decoration_chance": 0
     },
     {
@@ -1797,6 +1797,109 @@
     },
     {
       "item": "fdbosses:divine_gear"
+    }
+  ],
+  [
+    "antarchy:alpha_mantis",
+    {"preview_animation": {"name": "idle", "time_seconds": 1}},
+    {
+      "environment": ["minecraft:obsidian", "minecraft:nether_bricks", "minecraft:birch_planks"],
+      "decoration_placement": "flat_room",
+      "room_radius": 27
+    },
+    {
+      "item": "antarchy:mantis_claw",
+      "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3}
+    }
+  ],
+  [
+    "antarchy:basilisk",
+    {"preview_animation": {"name": "idle", "time_seconds": 1}},
+    {
+      "environment": ["minecraft:deepslate_bricks", "minecraft:polished_blackstone_bricks", "minecraft:smooth_basalt", "minecraft:cut_sandstone"],
+      "decoration_placement": "flat_room",
+      "room_radius": 34
+    },
+    {
+      "item": "antarchy:basilisk_dagger",
+      "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3}
+    }
+  ],
+  [
+    "antarchy:brutalfly",
+    {"preview_animation": {"name": "fly", "time_seconds": 0.125}},
+    {
+      "environment": ["antarchy:primordial_moss_block", "antarchy:rockite"],
+      "decoration_environment": ["antarchy:primordial_moss_carpet"],
+      "decoration_placement": "surface",
+      "decoration_chance": 0.035
+    },
+    {
+      "item": "antarchy:brutalfly_elytra",
+      "enchantment": {"minecraft:unbreaking": 3, "minecraft:mending": 1}
+    }
+  ],
+  [
+    "antarchy:emperor_scorpion",
+    {"preview_animation": {"name": "idle", "time_seconds": 1}},
+    {
+      "environment": ["antarchy:dream_sandstone", "antarchy:smooth_dream_sandstone", "antarchy:cut_dream_sandstone"],
+      "decoration_placement": "surface"
+    },
+    {
+      "item": "antarchy:scorpion_whip"
+    }
+  ],
+  [
+    "antarchy:kraken",
+    {"preview_animation": {"name": "idle", "time_seconds": 1}},
+    {
+      "environment": ["minecraft:grass_block"],
+      "decoration_environment": ["minecraft:dandelion", "minecraft:poppy", "minecraft:oxeye_daisy", "minecraft:cornflower", "minecraft:azure_bluet"],
+      "decoration_placement": "surface"
+    },
+    {
+      "item": "antarchy:krakens_grasp",
+      "enchantment": {"minecraft:loyalty": 3, "minecraft:impaling": 5, "minecraft:unbreaking": 3}
+    }
+  ],
+  [
+    "antarchy:toreterror",
+    {"preview_animation": {"name": "Idle", "time_seconds": 1}},
+    {
+      "environment": ["antarchy:polished_shellstone", "antarchy:shellstone_bricks", "antarchy:cracked_shellstone_bricks"],
+      "decoration_placement": "flat_room",
+      "room_radius": 40
+    },
+    {
+      "item": "antarchy:primordial_chestplate",
+      "enchantment": {"minecraft:protection": 4, "antarchy:chronosphere": 2}
+    }
+  ],
+  [
+    "antarchy:nightmare",
+    {"preview_animation": {"name": "fly", "time_seconds": 0.5}},
+    {
+      "environment": ["antarchy:nyxite", "antarchy:umbral_moss_block", "antarchy:nadir_nyxium"],
+      "decoration_environment": ["antarchy:umbral_moss_carpet"],
+      "decoration_placement": "surface",
+      "decoration_chance": 0.035
+    },
+    {
+      "item": "antarchy:nightmare_sword",
+      "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3}
+    }
+  ],
+  [
+    "undergarden:forgotten_guardian",
+    {
+      "environment": ["undergarden:depthrock_bricks"],
+      "decoration_placement": "flat_room",
+      "room_radius": 12
+    },
+    {
+      "item": "undergarden:forgotten_battleaxe",
+      "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3}
     }
   ]
 ]

@@ -1,6 +1,7 @@
 package com.pla.spiral_abyss.encounter.data;
 
 import com.pla.spiral_abyss.encounter.challenge.Challenge;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import java.util.List;
 import java.util.Map;
@@ -57,8 +58,17 @@ public record FloorDefinition(int number, int timeTicks, int waveDelayTicks, Rew
     }
 
     public record RewardEntry(ResourceLocation id, boolean item, int minCount, int maxCount,
-                              int weight, double chance, boolean rare, Map<ResourceLocation, Integer> enchantments) {
-        public RewardEntry { enchantments = Map.copyOf(enchantments); }
+                              int weight, double chance, boolean rare, Map<ResourceLocation, Integer> enchantments,
+                              CompoundTag nbt) {
+        public RewardEntry {
+            enchantments = Map.copyOf(enchantments);
+            nbt = nbt.copy();
+        }
+        @Override public CompoundTag nbt() { return nbt.copy(); }
+        public RewardEntry(ResourceLocation id, boolean item, int minCount, int maxCount,
+                           int weight, double chance, boolean rare, Map<ResourceLocation, Integer> enchantments) {
+            this(id, item, minCount, maxCount, weight, chance, rare, enchantments, new CompoundTag());
+        }
         public RewardEntry(ResourceLocation id, boolean item, int minCount, int maxCount,
                            int weight, double chance, boolean rare) {
             this(id, item, minCount, maxCount, weight, chance, rare, Map.of());

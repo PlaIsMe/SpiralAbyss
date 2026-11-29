@@ -8,6 +8,11 @@
     "rolls": 2,
     "experience": 500,
     "entries": [
+      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.035, "nbt": {"gem": "apotheosis:core/combatant", "affix_data": {"rarity": "apotheosis:rare"}}},
+      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.015, "nbt": {"gem": "apotheosis:core/slipstream", "affix_data": {"rarity": "apotheosis:epic"}}},
+      {"item": "apotheosis:chestplate_tome", "required_mod": "apotheosis", "chance": 0.025},
+      {"item": "apotheosis:improved_scrap_tome", "required_mod": "apotheosis", "chance": 0.012},
+      {"loot_table": "apotheosis:chests/spawner_swarm", "weight": 1, "chance": 0.08},
       {
         "loot_table": "deeperdarker:chests/ancient_temple_apex",
         "weight": 1,
@@ -155,6 +160,36 @@
         "loot_table": "divinerpg:chests/vethea/quadrotic_post_loot",
         "weight": 1,
         "chance": 0.15
+      },
+      {
+        "loot_table": "antarchy:chests/fallen_kingdom_castle/treasure",
+        "weight": 1,
+        "chance": 0.15
+      },
+      {
+        "loot_table": "antarchy:chests/magical_castle/generic",
+        "weight": 1,
+        "chance": 0.14
+      },
+      {
+        "loot_table": "antarchy:chests/scorpion_arena/generic",
+        "weight": 1,
+        "chance": 0.18
+      },
+      {
+        "loot_table": "antarchy:chests/underside_ruins/generic",
+        "weight": 1,
+        "chance": 0.18
+      },
+      {
+        "loot_table": "antarchy:chests/queen_castle/generic",
+        "weight": 1,
+        "chance": 0.16
+      },
+      {
+        "loot_table": "undergarden:chests/catacombs",
+        "weight": 1,
+        "chance": 0.18
       }
     ]
   }

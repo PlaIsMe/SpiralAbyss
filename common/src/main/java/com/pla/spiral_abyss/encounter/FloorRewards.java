@@ -9,6 +9,7 @@ import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -88,10 +89,22 @@ public final class FloorRewards {
     }
     public static Bundle roll(ServerLevel level, Vec3 position, FloorDefinition.Rewards rewards,
                               int tier, int eligiblePlayers) {
+        return roll(level, position, rewards, tier, eligiblePlayers, List.of());
+    }
+    public static Bundle roll(ServerLevel level, Vec3 position, FloorDefinition.Rewards rewards,
+                              int tier, List<ServerPlayer> eligible) {
+        return roll(level, position, rewards, tier, eligible.size(), eligible);
+    }
+    private static Bundle roll(ServerLevel level, Vec3 position, FloorDefinition.Rewards rewards,
+                               int tier, int eligiblePlayers, List<ServerPlayer> eligible) {
         List<ItemStack> items = new ArrayList<>();
         Set<Integer> rareItems = new HashSet<>();
         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, position)
                 .create(LootContextParamSets.CHEST);
+        // Apotheosis chooses gems and affixes using the recipient's game stages and luck.
+        var playerParams = eligible.stream().map(player -> new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, position).withParameter(LootContextParams.THIS_ENTITY, player)
+                .withLuck(player.getLuck()).create(LootContextParamSets.CHEST)).toList();
         int rolls = ChallengeRewards.rollCount(tier, eligiblePlayers);
         var pool = new RewardPool(rewards.entries(), entry -> entry.item() ? availableItem(entry)
                 : table(level.getServer(), entry.id()) != null);
@@ -112,7 +125,9 @@ public final class FloorRewards {
                 if (table == null) break;
                 attempted.add(table.id());
                 if (level.random.nextDouble() >= table.chance()) continue;
-                var rolled = level.getServer().getLootData().getLootTable(table.id()).getRandomItems(params)
+                var context = table.id().getNamespace().equals("apotheosis") && !playerParams.isEmpty()
+                        ? playerParams.get(i / tier) : params;
+                var rolled = level.getServer().getLootData().getLootTable(table.id()).getRandomItems(context)
                         .stream().filter(stack -> !stack.isEmpty()).toList();
                 if (rolled.isEmpty()) continue;
                 items.addAll(rolled);

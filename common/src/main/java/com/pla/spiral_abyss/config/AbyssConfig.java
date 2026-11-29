@@ -14,6 +14,7 @@ public final class AbyssConfig {
     public static final ForgeConfigSpec.BooleanValue BROADCAST_RARE_LOOT;
     public static final ForgeConfigSpec.DoubleValue RARE_REWARD_CHANCE;
     public static final ForgeConfigSpec.BooleanValue ABYSSAL_REJECTION;
+    public static final ApotheosisConfig APOTHEOSIS;
     static {
         var builder = new ForgeConfigSpec.Builder();
         NO_DROP_REWARD_CHESTS = builder.comment("Open normal reward chests as a shared loot container instead of dropping items.",
@@ -36,6 +37,7 @@ public final class AbyssConfig {
                 .define("broadcast_rare_loot", true);
         RARE_REWARD_CHANCE = builder.comment("Base rare reward probability per eligible player and mob-linked item roll in a Golden Chest.")
                 .defineInRange("rare_reward_chance", 0.05, 0.0, 1.0);
+        APOTHEOSIS = new ApotheosisConfig(builder);
         SPEC = builder.build();
     }
     private AbyssConfig() {}

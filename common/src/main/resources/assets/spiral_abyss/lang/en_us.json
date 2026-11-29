@@ -161,7 +161,7 @@
   "screen.spiral_abyss.journal.featured": "THIS CYCLE’S BOSSES",
   "screen.spiral_abyss.journal.scroll_rewards": "%s / %s · Scroll for rewards",
   "ui.spiral_abyss.help.horizontal": "Horizontal slab",
-  "ui.spiral_abyss.help.horizontal.description": "Connect the top and base of the gate with horizontal slabs. Find frame pieces in Ruined Abyss Gate loot chests. Match the slab heights shown.",
+  "ui.spiral_abyss.help.horizontal.description": "Face the opening and start with the bottom-center slab. Nearby gate pieces guide the next piece's rotation and height. Crouch to place manually. Find frame pieces in Ruined Abyss Gate loot chests.",
   "ui.spiral_abyss.help.vertical": "Vertical post",
   "ui.spiral_abyss.help.vertical.description": "Use two vertical posts on each side, facing outward along the gate width. Find these frame pieces in Ruined Abyss Gate loot chests.",
   "ui.spiral_abyss.help.curve": "Curved corner",

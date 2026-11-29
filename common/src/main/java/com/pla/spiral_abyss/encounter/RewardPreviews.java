@@ -5,6 +5,7 @@ import com.pla.spiral_abyss.encounter.data.FloorDefinition;
 import com.pla.spiral_abyss.encounter.data.MobCatalog;
 import com.pla.spiral_abyss.network.AbyssNetwork.RewardPreview;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tags.TagKey;
@@ -23,7 +24,8 @@ public final class RewardPreviews {
     private final Gson gson = Deserializers.createLootTableSerializer().create();
     private final Map<ResourceLocation, Contents> cache = new HashMap<>();
     private record Contents(List<ResourceLocation> items, boolean incomplete) {}
-    private record PreviewKey(ResourceLocation id, boolean item, boolean rare, Map<ResourceLocation, Integer> enchantments) {}
+    private record PreviewKey(ResourceLocation id, boolean item, boolean rare,
+                              Map<ResourceLocation, Integer> enchantments, CompoundTag nbt) {}
     private static final class Scan {
         final Set<ResourceLocation> items = new TreeSet<>();
         final Set<ResourceLocation> visiting = new HashSet<>();
@@ -47,7 +49,8 @@ public final class RewardPreviews {
         double rareChance = RewardPool.rareChance();
         rewards.entries().stream().filter(entry -> (entry.rare() ? rareChance : entry.chance()) > 0)
                 .sorted(Comparator.comparingInt(entry -> !entry.item() ? 0 : entry.rare() ? 2 : 1))
-                .forEach(entry -> unique.putIfAbsent(new PreviewKey(entry.id(), entry.item(), entry.rare(), entry.enchantments()), entry));
+                .forEach(entry -> unique.putIfAbsent(new PreviewKey(entry.id(), entry.item(), entry.rare(),
+                        entry.enchantments(), entry.nbt()), entry));
         List<RewardPreview> result = new ArrayList<>();
         for (var entry : unique.values()) {
             if (result.size() >= MAX_REWARDS) break;
@@ -115,6 +118,12 @@ public final class RewardPreviews {
                     ? ResourceLocation.tryParse(object.get("name").getAsString()) : null;
             switch (type) {
                 case "minecraft:item" -> { if (id != null) addTransformed(id, state, transforms); }
+                case "placebo:stack_entry" -> {
+                    if (object.get("stack") instanceof JsonObject stack && stack.has("item")) {
+                        var item = ResourceLocation.tryParse(stack.get("item").getAsString());
+                        if (item != null) addTransformed(item, state, transforms);
+                    } else state.incomplete = true;
+                }
                 case "minecraft:loot_table" -> { if (id != null) scanTable(id, state, depth + 1, transforms); }
                 case "minecraft:tag" -> {
                     final int appliedTransforms = transforms;

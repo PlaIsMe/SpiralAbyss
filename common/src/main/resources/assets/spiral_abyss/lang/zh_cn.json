@@ -161,7 +161,7 @@
   "screen.spiral_abyss.journal.featured": "本期首领",
   "screen.spiral_abyss.journal.scroll_rewards": "%s / %s · 滚动查看奖励",
   "ui.spiral_abyss.help.horizontal": "水平横梁",
-  "ui.spiral_abyss.help.horizontal.description": "使用水平横梁连接门框的顶部与底部。可在残破深境之门的战利品箱中找到这些框架部件。请按照图示高度摆放。",
+  "ui.spiral_abyss.help.horizontal.description": "面向门洞，先放置底部中央的半砖。后续部件会根据附近的门框自动调整朝向和高度。潜行放置可手动控制。门框部件可在残破深境之门的战利品箱中找到。",
   "ui.spiral_abyss.help.vertical": "竖直门柱",
   "ui.spiral_abyss.help.vertical.description": "在门框左右两侧各放置两根竖直门柱，并使其沿门框宽度方向朝外。可在残破深境之门的战利品箱中找到这些框架部件。",
   "ui.spiral_abyss.help.curve": "弧形转角",

@@ -122,6 +122,14 @@ public final class MobCatalog extends SimplePreparableReloadListener<MobCatalog.
     }
     public static Pools snapshot() { return new Pools(AbyssConfig.MIX_MOBS.get(), current.pools()).available(MobCatalog::selectableMob); }
 
+    /** Explicit wave entries have no pool selector. Use the lowest configured category for a shared species. */
+    public static MobCategory categoryForExplicitMob(ResourceLocation id) {
+        for (MobCategory category : MobCategory.values()) {
+            if (current.pools().getOrDefault(category, List.of()).contains(id)) return category;
+        }
+        return null;
+    }
+
     private static Map<ResourceLocation, List<FloorDefinition.RewardEntry>> immutableRewards(
             Map<ResourceLocation, List<FloorDefinition.RewardEntry>> rewards) {
         Map<ResourceLocation, List<FloorDefinition.RewardEntry>> copy = new LinkedHashMap<>();

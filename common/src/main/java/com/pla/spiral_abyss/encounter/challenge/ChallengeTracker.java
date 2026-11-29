@@ -3,6 +3,7 @@ import com.pla.spiral_abyss.platform.AbyssPlatform;
 
 import net.minecraft.world.entity.player.Player;
 import com.pla.spiral_abyss.encounter.FloorController;
+import com.pla.spiral_abyss.encounter.PlayerSpellSummons;
 import com.pla.spiral_abyss.encounter.MobDeathLifecycle;
 import com.pla.spiral_abyss.encounter.WaveChallenges;
 import com.pla.spiral_abyss.encounter.WaveSpawner;
@@ -192,7 +193,7 @@ public final class ChallengeTracker {
     private boolean challengeTarget(LivingEntity mob) {
         if (session.controller().state() != FloorController.State.RUNNING
                 || mob.level() != session.level() || mob instanceof ArenaInteractable
-                || mob instanceof Player) return false;
+                || mob instanceof Player || PlayerSpellSummons.marked(mob)) return false;
         var center = session.bounds().center();
         if (Math.abs(mob.getX() - center.x) > ArenaBounds.FLIGHT_RADIUS
                 || Math.abs(mob.getZ() - center.z) > ArenaBounds.FLIGHT_RADIUS

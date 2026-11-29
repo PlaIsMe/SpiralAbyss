@@ -1,9 +1,12 @@
 package com.pla.spiral_abyss.encounter.data;
 
 import com.google.gson.*;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.pla.spiral_abyss.encounter.BossWavePolicy;
 import com.pla.spiral_abyss.encounter.WaveChallenges;
 import com.pla.spiral_abyss.encounter.challenge.Challenge;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.TagParser;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import dev.architectury.platform.Platform;
@@ -241,7 +244,16 @@ public final class FloorParser {
                 enchantments.put(enchantment, integer(configured, entry.getKey(), 1, 1, 255));
             }
         }
-        return new FloorDefinition.RewardEntry(rewardId, item, min, max, weight, chance, false, enchantments);
+        CompoundTag nbt = new CompoundTag();
+        if (spec.has("nbt")) {
+            require(item, "nbt is only supported on item rewards");
+            try {
+                nbt = TagParser.parseTag(object(spec.get("nbt"), "nbt").toString());
+            } catch (CommandSyntaxException ex) {
+                throw new IllegalArgumentException("Invalid reward item NBT for " + rewardId, ex);
+            }
+        }
+        return new FloorDefinition.RewardEntry(rewardId, item, min, max, weight, chance, false, enchantments, nbt);
     }
 
     private static int integer(JsonObject obj, String key, int fallback, int min, int max) {

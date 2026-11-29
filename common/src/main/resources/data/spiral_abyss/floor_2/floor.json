@@ -8,6 +8,10 @@
     "rolls": 2,
     "experience": 200,
     "entries": [
+      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "nbt": {"gem": "apotheosis:core/guardian", "affix_data": {"rarity": "apotheosis:uncommon"}}},
+      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "nbt": {"gem": "apotheosis:core/lightning", "affix_data": {"rarity": "apotheosis:uncommon"}}},
+      {"item": "apotheosis:helmet_tome", "required_mod": "apotheosis", "chance": 0.025},
+      {"item": "apotheosis:bow_tome", "required_mod": "apotheosis", "chance": 0.025},
       {
         "loot_table": "deeperdarker:chests/ancient_temple_storage",
         "weight": 1,
@@ -129,6 +133,41 @@
         "loot_table": "divinerpg:chests/arcana/utility_hallway_loot",
         "weight": 1,
         "chance": 0.2
+      },
+      {
+        "loot_table": "antarchy:chests/fallen_kingdom_castle/bedroom",
+        "weight": 1,
+        "chance": 0.22
+      },
+      {
+        "loot_table": "antarchy:chests/jens_house/storage",
+        "weight": 1,
+        "chance": 0.18
+      },
+      {
+        "loot_table": "antarchy:chests/stampys_house/storage",
+        "weight": 1,
+        "chance": 0.18
+      },
+      {
+        "loot_table": "antarchy:chests/fallen_kingdom_castle/generic",
+        "weight": 1,
+        "chance": 0.18
+      },
+      {
+        "loot_table": "antarchy:chests/fallen_kingdom_castle/tools",
+        "weight": 1,
+        "chance": 0.2
+      },
+      {
+        "loot_table": "antarchy:chests/magical_castle/kitchen",
+        "weight": 1,
+        "chance": 0.18
+      },
+      {
+        "loot_table": "antarchy:chests/jens_house/bedroom",
+        "weight": 1,
+        "chance": 0.18
       }
     ]
   }

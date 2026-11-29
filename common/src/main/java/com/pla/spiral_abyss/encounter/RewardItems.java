@@ -25,6 +25,8 @@ public final class RewardItems {
         });
         if (item == Items.BOOK && !enchantments.isEmpty()) item = Items.ENCHANTED_BOOK;
         ItemStack stack = new ItemStack(item, count);
+        var nbt = entry.nbt();
+        if (!nbt.isEmpty()) stack.setTag(nbt);
         // Explicit datapack enchantments may exceed normal levels or applicability/compatibility rules.
         if (!enchantments.isEmpty()) stack.addTagElement(item == Items.ENCHANTED_BOOK ? "StoredEnchantments" : "Enchantments", enchantments);
         return stack;

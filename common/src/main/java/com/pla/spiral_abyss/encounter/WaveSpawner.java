@@ -98,7 +98,10 @@ public final class WaveSpawner {
                     // Join callbacks may still initialize native attributes (e.g. Savage Ender
                     // Dragon's base health). Scale once, after those callbacks, before any tick.
                     if (endlessWave > 0) WaveScaling.applyEndless(mob, endlessWave, entry.category(), partyScale);
-                    else WaveScaling.apply(mob, floor, entry.category(), entry.id(), partyScale, scaling);
+                    else {
+                        if (mob instanceof Mob ai) AbyssPlatform.applyInvader(ai, target, entry.category(), floor);
+                        WaveScaling.apply(mob, floor, entry.category(), entry.id(), partyScale, scaling);
+                    }
                     WaveAllies.add(mob);
                 }
             }

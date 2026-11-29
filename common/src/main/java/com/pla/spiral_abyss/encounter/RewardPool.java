@@ -19,7 +19,7 @@ public final class RewardPool {
     /** Mob-linked items share one policy; legacy per-entry chance/count fields cannot override it. */
     public static RewardEntry rare(RewardEntry entry) {
         return new RewardEntry(entry.id(), true, RARE_COUNT, RARE_COUNT, entry.weight(),
-                RARE_CHANCE, true, entry.enchantments());
+                RARE_CHANCE, true, entry.enchantments(), entry.nbt());
     }
     private final List<RewardEntry> tables;
     private final List<RewardEntry> items;

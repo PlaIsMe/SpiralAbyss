@@ -82,6 +82,14 @@
     {"id": "monsterexpansion:leivekilth", "required": false},
     {"id": "fdbosses:chesed", "required": false},
     {"id": "fdbosses:malkuth", "required": false},
-    {"id": "fdbosses:geburah", "required": false}
+    {"id": "fdbosses:geburah", "required": false},
+    {"id": "antarchy:molevore", "required": false},
+    {"id": "antarchy:flytrap", "required": false},
+    {"id": "antarchy:basilisk", "required": false},
+    {"id": "antarchy:brutalfly", "required": false},
+    {"id": "antarchy:emperor_scorpion", "required": false},
+    {"id": "antarchy:kraken", "required": false},
+    {"id": "antarchy:nightmare", "required": false},
+    {"id": "antarchy:toreterror", "required": false}
   ]
 }

@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.phys.shapes.*;
 
-/** A fixed architectural curve with stair-style facing/half placement, not corner joining. */
+/** A gate corner with stair-style facing and half controls for manual placement. */
 public final class AbyssGateCurveBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
     public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -30,8 +30,9 @@ public final class AbyssGateCurveBlock extends HorizontalDirectionalBlock implem
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction face = context.getClickedFace();
         boolean top = face == Direction.DOWN || face != Direction.UP && context.getClickLocation().y - context.getClickedPos().getY() > 0.5;
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection()).setValue(HALF, top ? Half.TOP : Half.BOTTOM)
+        BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection()).setValue(HALF, top ? Half.TOP : Half.BOTTOM)
                 .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
+        return GatePlacement.align(context, state);
     }
     @Override public BlockState rotate(BlockState state, Rotation rotation) { return state.setValue(FACING, rotation.rotate(state.getValue(FACING))); }
     @Override public BlockState mirror(BlockState state, Mirror mirror) { return state.rotate(mirror.getRotation(state.getValue(FACING))); }

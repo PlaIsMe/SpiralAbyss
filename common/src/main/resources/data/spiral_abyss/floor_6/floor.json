@@ -8,6 +8,12 @@
     "rolls": 2,
     "experience": 600,
     "entries": [
+      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.03, "nbt": {"gem": "apotheosis:core/samurai", "affix_data": {"rarity": "apotheosis:epic"}}},
+      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.008, "nbt": {"gem": "apotheosis:core/warlord", "affix_data": {"rarity": "apotheosis:mythic"}}},
+      {"item": "apotheosis:other_tome", "required_mod": "apotheosis", "chance": 0.025},
+      {"item": "apotheosis:extraction_tome", "required_mod": "apotheosis", "chance": 0.008},
+      {"loot_table": "apotheosis:chests/tome_tower", "weight": 1, "chance": 0.12},
+      {"loot_table": "apotheosis:chests/chest_valuable", "weight": 1, "chance": 0.08},
       {
         "loot_table": "deeperdarker:chests/ancient_temple_basement",
         "weight": 1,
@@ -137,6 +143,31 @@
         "loot_table": "divinerpg:chests/vethea/wreck_hall_loot",
         "weight": 1,
         "chance": 0.1
+      },
+      {
+        "loot_table": "antarchy:chests/scorpion_arena/treasure",
+        "weight": 1,
+        "chance": 0.14
+      },
+      {
+        "loot_table": "antarchy:chests/underside_ruins/treasure",
+        "weight": 1,
+        "chance": 0.14
+      },
+      {
+        "loot_table": "antarchy:chests/queen_castle/treasure",
+        "weight": 1,
+        "chance": 0.12
+      },
+      {
+        "loot_table": "antarchy:chests/temple_of_technoblade/treasure",
+        "weight": 1,
+        "chance": 0.12
+      },
+      {
+        "loot_table": "antarchy:chests/undertrial_vault",
+        "weight": 1,
+        "chance": 0.08
       }
     ]
   }
