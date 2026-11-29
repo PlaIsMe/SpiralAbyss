@@ -1804,8 +1804,7 @@
     {"preview_animation": {"name": "idle", "time_seconds": 1}},
     {
       "environment": ["minecraft:obsidian", "minecraft:nether_bricks", "minecraft:birch_planks"],
-      "decoration_placement": "flat_room",
-      "room_radius": 27
+      "decoration_placement": "flat_room"
     },
     {
       "item": "antarchy:mantis_claw",
@@ -1817,8 +1816,7 @@
     {"preview_animation": {"name": "idle", "time_seconds": 1}},
     {
       "environment": ["minecraft:deepslate_bricks", "minecraft:polished_blackstone_bricks", "minecraft:smooth_basalt", "minecraft:cut_sandstone"],
-      "decoration_placement": "flat_room",
-      "room_radius": 34
+      "decoration_placement": "flat_room"
     },
     {
       "item": "antarchy:basilisk_dagger",
@@ -1868,8 +1866,7 @@
     {"preview_animation": {"name": "Idle", "time_seconds": 1}},
     {
       "environment": ["antarchy:polished_shellstone", "antarchy:shellstone_bricks", "antarchy:cracked_shellstone_bricks"],
-      "decoration_placement": "flat_room",
-      "room_radius": 40
+      "decoration_placement": "flat_room"
     },
     {
       "item": "antarchy:primordial_chestplate",
@@ -1894,8 +1891,7 @@
     "undergarden:forgotten_guardian",
     {
       "environment": ["undergarden:depthrock_bricks"],
-      "decoration_placement": "flat_room",
-      "room_radius": 12
+      "decoration_placement": "flat_room"
     },
     {
       "item": "undergarden:forgotten_battleaxe",
