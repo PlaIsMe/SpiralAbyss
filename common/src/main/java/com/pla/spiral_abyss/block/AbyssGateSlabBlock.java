@@ -59,7 +59,7 @@ public final class AbyssGateSlabBlock extends SlabBlock {
         BlockState state = super.getStateForPlacement(context);
         if (state == null) return null;
         if (!context.getLevel().getBlockState(context.getClickedPos()).is(this))
-            state = state.setValue(AXIS, context.getHorizontalDirection().getAxis());
+            state = GatePlacement.align(context, state.setValue(AXIS, context.getHorizontalDirection().getAxis()));
         return state.setValue(EXTENSION, extension(state, context.getLevel(), context.getClickedPos()));
     }
     @Override public BlockState rotate(BlockState state, Rotation rotation) {

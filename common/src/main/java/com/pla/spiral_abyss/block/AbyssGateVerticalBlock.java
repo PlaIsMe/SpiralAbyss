@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** The model's off-center side faces the player, with matching rotated collision. */
+/** The post's facing points toward its off-center side. */
 public final class AbyssGateVerticalBlock extends HorizontalDirectionalBlock {
     public static final MapCodec<AbyssGateVerticalBlock> CODEC = simpleCodec(AbyssGateVerticalBlock::new);
     @Override public MapCodec<AbyssGateVerticalBlock> codec() { return CODEC; }
@@ -31,7 +31,7 @@ public final class AbyssGateVerticalBlock extends HorizontalDirectionalBlock {
         builder.add(FACING);
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        return GatePlacement.align(context, defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()));
     }
     @Override public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));

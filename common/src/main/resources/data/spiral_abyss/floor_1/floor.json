@@ -8,6 +8,10 @@
     "rolls": 2,
     "experience": 100,
     "entries": [
+      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "components": {"apotheosis:gem": "apotheosis:core/ballast", "apotheosis:purity": "cracked"}},
+      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "components": {"apotheosis:gem": "apotheosis:core/splendor", "apotheosis:purity": "cracked"}},
+      {"item": "apothic_enchanting:fishing_tome", "required_mod": "apothic_enchanting", "chance": 0.025},
+      {"item": "apothic_enchanting:boots_tome", "required_mod": "apothic_enchanting", "chance": 0.025},
       {
         "loot_table": "deeperdarker:chests/crystallized_amber",
         "weight": 1,
@@ -116,6 +120,31 @@
         "loot_table": "divinerpg:chests/iceika/hut",
         "weight": 1,
         "chance": 0.2
+      },
+      {
+        "loot_table": "antarchy:chests/jens_house/kitchen",
+        "weight": 1,
+        "chance": 0.22
+      },
+      {
+        "loot_table": "antarchy:chests/stampys_house/kitchen",
+        "weight": 1,
+        "chance": 0.2
+      },
+      {
+        "loot_table": "antarchy:chests/fallen_kingdom_castle/storage",
+        "weight": 1,
+        "chance": 0.18
+      },
+      {
+        "loot_table": "antarchy:chests/fallen_kingdom_castle/kitchen",
+        "weight": 1,
+        "chance": 0.18
+      },
+      {
+        "loot_table": "antarchy:chests/apple_cow_orchard",
+        "weight": 1,
+        "chance": 0.15
       }
     ]
   }

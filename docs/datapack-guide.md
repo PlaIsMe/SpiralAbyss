@@ -2,6 +2,12 @@
 
 You can change wave compositions, enemy pools, and chest rewards with a server-side datapack. Clients do not need to install the datapack.
 
+Direct item rewards can specify Minecraft 1.21.1 item `components`. Use the same component IDs and values as a vanilla item stack. For example, this floor bonus requires Apotheosis and gives a Chipped Guardian gem when its roll succeeds.
+
+```json
+{"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "components": {"apotheosis:gem": "apotheosis:core/guardian", "apotheosis:purity": "chipped"}}
+```
+
 These examples target Minecraft 1.21.1 / NeoForge. Use `pack_format: 48` and the singular `loot_table` directory.
 
 ## Folder structure

@@ -8,6 +8,10 @@
     "rolls": 2,
     "experience": 400,
     "entries": [
+      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.03, "components": {"apotheosis:gem": "apotheosis:core/lunar", "apotheosis:purity": "flawed"}},
+      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.02, "components": {"apotheosis:gem": "apotheosis:core/solar", "apotheosis:purity": "flawed"}},
+      {"item": "apothic_enchanting:leggings_tome", "required_mod": "apothic_enchanting", "chance": 0.024},
+      {"item": "apothic_enchanting:scrap_tome", "required_mod": "apothic_enchanting", "chance": 0.018},
       {
         "loot_table": "deeperdarker:chests/ancient_temple_secret",
         "weight": 1,
@@ -166,6 +170,41 @@
         "loot_table": "divinerpg:chests/vethea/temple_bottom",
         "weight": 1,
         "chance": 0.2
+      },
+      {
+        "loot_table": "antarchy:chests/basilisk_lair/treasure",
+        "weight": 1,
+        "chance": 0.15
+      },
+      {
+        "loot_table": "antarchy:chests/jens_house/secret",
+        "weight": 1,
+        "chance": 0.2
+      },
+      {
+        "loot_table": "antarchy:chests/ruined_prison/warden_cache",
+        "weight": 1,
+        "chance": 0.18
+      },
+      {
+        "loot_table": "antarchy:chests/ruined_arena/generic",
+        "weight": 1,
+        "chance": 0.16
+      },
+      {
+        "loot_table": "antarchy:chests/tigers_eye_shrine/treasure",
+        "weight": 1,
+        "chance": 0.16
+      },
+      {
+        "loot_table": "antarchy:chests/temple_of_technoblade/generic",
+        "weight": 1,
+        "chance": 0.16
+      },
+      {
+        "loot_table": "antarchy:chests/trayaurus_lab/trayaurus_lab",
+        "weight": 1,
+        "chance": 0.16
       }
     ]
   }

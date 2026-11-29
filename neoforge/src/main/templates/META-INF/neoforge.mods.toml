@@ -42,3 +42,7 @@ requiredMods=["fdbosses"]
 [[mixins]]
 config="spiral_abyss.monsterexpansion.mixins.json"
 requiredMods=["monsterexpansion"]
+
+[[mixins]]
+config="spiral_abyss.irons_spellbooks.mixins.json"
+requiredMods=["irons_spellbooks"]

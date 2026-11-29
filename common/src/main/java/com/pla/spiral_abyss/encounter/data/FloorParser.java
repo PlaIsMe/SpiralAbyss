@@ -241,7 +241,12 @@ public final class FloorParser {
                 enchantments.put(enchantment, integer(configured, entry.getKey(), 1, 1, 255));
             }
         }
-        return new FloorDefinition.RewardEntry(rewardId, item, min, max, weight, chance, false, enchantments);
+        JsonObject components = new JsonObject();
+        if (spec.has("components")) {
+            require(item, "components are only supported on item rewards");
+            components = object(spec.get("components"), "components");
+        }
+        return new FloorDefinition.RewardEntry(rewardId, item, min, max, weight, chance, false, enchantments, components);
     }
 
     private static int integer(JsonObject obj, String key, int fallback, int min, int max) {

@@ -9,6 +9,8 @@ configurations {
 }
 dependencies {
     modCompileOnly 'curse.maven:geckolib-388172:8893490'
+    modCompileOnly 'maven.modrinth:apotheosis:veL1ccTb'
+    modCompileOnly 'maven.modrinth:placebo:B5zbSVlT'
     modLocalRuntime 'curse.maven:geckolib-388172:8893490'
 
     neoForge "net.neoforged:neoforge:${rootProject.neo_version}"

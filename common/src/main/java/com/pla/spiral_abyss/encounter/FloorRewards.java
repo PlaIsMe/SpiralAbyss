@@ -10,6 +10,7 @@ import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -105,10 +106,22 @@ public final class FloorRewards {
     }
     public static Bundle roll(ServerLevel level, Vec3 position, FloorDefinition.Rewards rewards,
                               int tier, int eligiblePlayers) {
+        return roll(level, position, rewards, tier, eligiblePlayers, List.of());
+    }
+    public static Bundle roll(ServerLevel level, Vec3 position, FloorDefinition.Rewards rewards,
+                              int tier, List<ServerPlayer> eligible) {
+        return roll(level, position, rewards, tier, eligible.size(), eligible);
+    }
+    private static Bundle roll(ServerLevel level, Vec3 position, FloorDefinition.Rewards rewards,
+                               int tier, int eligiblePlayers, List<ServerPlayer> eligible) {
         List<ItemStack> items = new ArrayList<>();
         Set<Integer> rareItems = new HashSet<>();
         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, position)
                 .create(LootContextParamSets.CHEST);
+        // Apotheosis chooses gems and affixes using the recipient's world tier, game stages and luck.
+        var playerParams = eligible.stream().map(player -> new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, position).withParameter(LootContextParams.THIS_ENTITY, player)
+                .withLuck(player.getLuck()).create(LootContextParamSets.CHEST)).toList();
         int rolls = ChallengeRewards.rollCount(tier, eligiblePlayers);
         var pool = new RewardPool(rewards.entries(), entry -> entry.item() ? availableItem(entry)
                 : table(level.getServer(), entry.id()) != null);
@@ -129,7 +142,9 @@ public final class FloorRewards {
                 if (table == null) break;
                 attempted.add(table.id());
                 if (level.random.nextDouble() >= table.chance()) continue;
-                var rolled = table(level.getServer(), table.id()).getRandomItems(params)
+                var context = table.id().getNamespace().equals("apotheosis") && !playerParams.isEmpty()
+                        ? playerParams.get(i / tier) : params;
+                var rolled = table(level.getServer(), table.id()).getRandomItems(context)
                         .stream().filter(stack -> !stack.isEmpty()).toList();
                 if (rolled.isEmpty()) continue;
                 items.addAll(rolled);
@@ -142,10 +157,10 @@ public final class FloorRewards {
         if (tier == 3) {
             var rare = rarePool.singleBonus(rareBonuses, level.random, eligiblePlayers);
             if (rare != null) {
-                var item = BuiltInRegistries.ITEM.get(rare.id());
-                if (item != null && item != Items.AIR) {
+                var stack = RewardItems.stack(level.registryAccess(), rare, RewardPool.RARE_COUNT);
+                if (!stack.isEmpty()) {
                     rareItems.add(items.size());
-                    items.add(RewardItems.stack(level.registryAccess(), rare, RewardPool.RARE_COUNT));
+                    items.add(stack);
                 }
             }
         }
@@ -156,11 +171,11 @@ public final class FloorRewards {
         for (var requested : bonuses) {
             var entry = pool.bonus(requested, level.random);
             if (entry == null || level.random.nextDouble() >= entry.chance()) continue;
-            var item = BuiltInRegistries.ITEM.get(entry.id());
-            if (item == null || item == Items.AIR) continue;
+            ItemStack template = RewardItems.stack(level.registryAccess(), entry, 1);
+            if (template.isEmpty()) continue;
             int count = entry.minCount() + level.random.nextInt(entry.maxCount() - entry.minCount() + 1);
             while (count > 0) {
-                ItemStack stack = RewardItems.stack(level.registryAccess(), entry, 1);
+                ItemStack stack = template.copy();
                 stack.setCount(Math.min(count, stack.getMaxStackSize()));
                 items.add(stack); count -= stack.getCount();
             }

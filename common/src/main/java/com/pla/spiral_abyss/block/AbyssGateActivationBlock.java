@@ -35,7 +35,7 @@ public final class AbyssGateActivationBlock extends HorizontalDirectionalBlock i
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACING, ACTIVE); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         // The supplied decorated face is south, so rotate it toward the placer.
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        return GatePlacement.align(context, defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()));
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AbyssPortalBlockEntity(pos, state); }
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {

@@ -1,4 +1,5 @@
 package com.pla.spiral_abyss.world;
+import com.pla.spiral_abyss.encounter.PlayerSpellSummons;
 import com.pla.spiral_abyss.platform.AbyssPlatform;
 
 import com.pla.spiral_abyss.encounter.*;
@@ -50,6 +51,7 @@ public final class ArenaSession {
     private boolean displayReady;
     private long nextDisplayRefresh = Long.MAX_VALUE;
     private final Set<UUID> admitted = new LinkedHashSet<>();
+    private final Map<UUID, UUID> summonVisits = new HashMap<>();
     private UUID leader;
     private final Set<UUID> observers = new HashSet<>();
 
@@ -171,7 +173,7 @@ public final class ArenaSession {
         }
         // Each eligible member contributes the chest tier in table rolls.
         // Resolve the roster now: departed clones neither increase drops nor receive credit.
-        var bundle = FloorRewards.roll(level, chestPosition(tier), offeredRewards, tier, eligible.size());
+        var bundle = FloorRewards.roll(level, chestPosition(tier), offeredRewards, tier, eligible);
         for (ServerPlayer player : eligible)
             parties.profile(player.getUUID()).progress.commitClaim(controller.currentFloor(), tier, attemptStars);
         var personal = parties.profile(opener.getUUID()).progress;
@@ -232,7 +234,14 @@ public final class ArenaSession {
             if (endless() && controller.active()) participants.add(player.getUUID());
         }
     }
+    public UUID summonVisit(UUID player) {
+        return summonVisits.computeIfAbsent(player, ignored -> UUID.randomUUID());
+    }
+    public boolean hasSummonVisit(UUID player, UUID visit) {
+        return visit.equals(summonVisits.get(player));
+    }
     public void remove(UUID player) {
+        if (summonVisits.remove(player) != null) PlayerSpellSummons.discardOwned(level, player);
         ServerPlayer departing = level.getServer().getPlayerList().getPlayer(player);
         if (departing != null) QliphothEncounters.clearPlayer(departing);
         admitted.remove(player); lastSafe.remove(player); rewardParticipants.remove(player);

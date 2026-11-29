@@ -1,6 +1,8 @@
 package com.pla.spiral_abyss.encounter;
 
+import com.mojang.serialization.JsonOps;
 import com.pla.spiral_abyss.encounter.data.FloorDefinition;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -20,6 +22,11 @@ public final class RewardItems {
         boolean enchanted = entry.enchantments().keySet().stream().anyMatch(id ->
                 enchantments.get(ResourceKey.create(Registries.ENCHANTMENT, id)).isPresent());
         ItemStack stack = new ItemStack(item == Items.BOOK && enchanted ? Items.ENCHANTED_BOOK : item, count);
+        if (!entry.components().isEmpty()) {
+            var patch = DataComponentPatch.CODEC.parse(registries.createSerializationContext(JsonOps.INSTANCE), entry.components()).result();
+            if (patch.isEmpty()) return ItemStack.EMPTY;
+            stack.applyComponents(patch.get());
+        }
         entry.enchantments().entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(configured ->
                 enchantments.get(ResourceKey.create(Registries.ENCHANTMENT, configured.getKey()))
                         .ifPresent(enchantment -> stack.enchant(enchantment, configured.getValue())));

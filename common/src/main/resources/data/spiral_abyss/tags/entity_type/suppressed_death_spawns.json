@@ -1,8 +1,10 @@
 {
   "replace": false,
   "values": [
+    "minecraft:falling_block",
     {"id": "annoyingvillagers:block_projectile", "required": false},
     {"id": "annoyingvillagers:low_shadow_herobrine_clone", "required": false},
-    {"id": "betterend:end_slime", "required": false}
+    {"id": "betterend:end_slime", "required": false},
+    {"id": "antarchy:butterfly", "required": false}
   ]
 }

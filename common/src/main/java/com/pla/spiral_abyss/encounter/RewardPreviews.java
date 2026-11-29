@@ -24,7 +24,8 @@ public final class RewardPreviews {
 
     private final Map<ResourceLocation, Contents> cache = new HashMap<>();
     private record Contents(List<ResourceLocation> items, boolean incomplete) {}
-    private record PreviewKey(ResourceLocation id, boolean item, boolean rare, Map<ResourceLocation, Integer> enchantments) {}
+    private record PreviewKey(ResourceLocation id, boolean item, boolean rare,
+                              Map<ResourceLocation, Integer> enchantments, JsonObject components) {}
     private static final class Scan {
         final Set<ResourceLocation> items = new TreeSet<>();
         final Set<ResourceLocation> visiting = new HashSet<>();
@@ -48,13 +49,15 @@ public final class RewardPreviews {
         double rareChance = RewardPool.rareChance();
         rewards.entries().stream().filter(entry -> (entry.rare() ? rareChance : entry.chance()) > 0)
                 .sorted(Comparator.comparingInt(entry -> !entry.item() ? 0 : entry.rare() ? 2 : 1))
-                .forEach(entry -> unique.putIfAbsent(new PreviewKey(entry.id(), entry.item(), entry.rare(), entry.enchantments()), entry));
+                .forEach(entry -> unique.putIfAbsent(new PreviewKey(entry.id(), entry.item(), entry.rare(),
+                        entry.enchantments(), entry.components()), entry));
         List<RewardPreview> result = new ArrayList<>();
         for (var entry : unique.values()) {
             if (result.size() >= MAX_REWARDS) break;
             if (entry.item()) {
-                if (available(entry.id())) result.add(new RewardPreview(entry.id(), false, entry.rare(), List.of(), false,
-                        RewardItems.stack(server.registryAccess(), entry, 1), entry.rare() ? rareChance : 0));
+                ItemStack icon = RewardItems.stack(server.registryAccess(), entry, 1);
+                if (!icon.isEmpty()) result.add(new RewardPreview(entry.id(), false, entry.rare(), List.of(), false,
+                        icon, entry.rare() ? rareChance : 0));
             } else if (table(entry.id()) != null) {
                 Contents contents = cache.computeIfAbsent(entry.id(), id -> {
                     Scan scan = new Scan(); scanTable(id, scan, 0);
@@ -116,6 +119,12 @@ public final class RewardPreviews {
                     ? ResourceLocation.tryParse(object.get("name").getAsString()) : null;
             switch (type) {
                 case "minecraft:item" -> { if (id != null) addTransformed(id, state, transforms); }
+                case "placebo:stack_entry" -> {
+                    if (object.get("stack") instanceof JsonObject stack && stack.has("id")) {
+                        var item = ResourceLocation.tryParse(stack.get("id").getAsString());
+                        if (item != null) addTransformed(item, state, transforms);
+                    } else state.incomplete = true;
+                }
                 case "minecraft:loot_table" -> {
                     JsonElement nested = object.get("value");
                     if (nested != null && nested.isJsonObject()) scan(nested, state, depth + 1, transforms);

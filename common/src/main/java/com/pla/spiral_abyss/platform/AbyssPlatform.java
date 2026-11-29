@@ -2,11 +2,19 @@ package com.pla.spiral_abyss.platform;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
 
+import com.pla.spiral_abyss.encounter.data.MobCategory;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.*;
 
 public final class AbyssPlatform {
+    @ExpectPlatform
+    public static void applyInvader(Mob mob, ServerPlayer target, MobCategory category, int floor) {
+        throw new AssertionError();
+    }
+
     @ExpectPlatform
     public static CompoundTag data(Entity entity) {
         throw new AssertionError();

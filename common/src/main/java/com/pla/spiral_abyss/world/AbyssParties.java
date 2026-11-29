@@ -1,6 +1,7 @@
 package com.pla.spiral_abyss.world;
 import com.pla.spiral_abyss.platform.AbyssPlatform;
 
+import com.pla.spiral_abyss.encounter.PlayerSpellSummons;
 import com.pla.spiral_abyss.encounter.WaveSpawner;
 import com.pla.spiral_abyss.compat.FlashbackCompat;
 import com.pla.spiral_abyss.entity.*;
@@ -628,6 +629,7 @@ public final class AbyssParties {
         }
         List<Entity> stale = new ArrayList<>();
         for (Entity entity : level.getAllEntities()) {
+            if (PlayerSpellSummons.stale(entity, this)) { stale.add(entity); continue; }
             if (AbyssPlatform.data(entity).hasUUID("spiral_abyss_environment_owner")) {
                 ArenaSession owner = sessions.get(hostOf(entity));
                 if (owner == null || !owner.controller().bossEnvironments().ownsPlacement(entity)) stale.add(entity);
