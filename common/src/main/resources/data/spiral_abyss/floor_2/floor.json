@@ -8,11 +8,7 @@
     "rolls": 2,
     "experience": 200,
     "entries": [
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "components": {"apotheosis:gem": "apotheosis:core/guardian", "apotheosis:purity": "chipped"}},
       {"loot_table": "undergarden:chests/denizen_camp", "weight": 1, "chance": 0.18},
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "components": {"apotheosis:gem": "apotheosis:core/lightning", "apotheosis:purity": "chipped"}},
-      {"item": "apothic_enchanting:helmet_tome", "required_mod": "apothic_enchanting", "chance": 0.025},
-      {"item": "apothic_enchanting:bow_tome", "required_mod": "apothic_enchanting", "chance": 0.025},
       {
         "loot_table": "deeperdarker:chests/ancient_temple_storage",
         "weight": 1,

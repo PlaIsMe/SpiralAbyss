@@ -8,11 +8,7 @@
     "rolls": 2,
     "experience": 300,
     "entries": [
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.035, "components": {"apotheosis:gem": "apotheosis:core/brawlers", "apotheosis:purity": "chipped"}},
       {"loot_table": "undergarden:chests/depleted_mine/normal", "weight": 1, "chance": 0.18},
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.015, "components": {"apotheosis:gem": "apotheosis:core/breach", "apotheosis:purity": "flawed"}},
-      {"item": "apothic_enchanting:weapon_tome", "required_mod": "apothic_enchanting", "chance": 0.025},
-      {"item": "apothic_enchanting:pickaxe_tome", "required_mod": "apothic_enchanting", "chance": 0.025},
       {"loot_table": "apotheosis:chests/spawner_brutal", "weight": 1, "chance": 0.12},
       {
         "loot_table": "deeperdarker:chests/ancient_temple_fountain",

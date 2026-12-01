@@ -8,10 +8,6 @@
     "rolls": 2,
     "experience": 500,
     "entries": [
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.035, "components": {"apotheosis:gem": "apotheosis:core/combatant", "apotheosis:purity": "flawed"}},
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.015, "components": {"apotheosis:gem": "apotheosis:core/slipstream", "apotheosis:purity": "normal"}},
-      {"item": "apothic_enchanting:chestplate_tome", "required_mod": "apothic_enchanting", "chance": 0.025},
-      {"item": "apothic_enchanting:improved_scrap_tome", "required_mod": "apothic_enchanting", "chance": 0.012},
       {"loot_table": "apotheosis:chests/spawner_swarm", "weight": 1, "chance": 0.08},
       {
         "loot_table": "deeperdarker:chests/ancient_temple_apex",
@@ -100,11 +96,6 @@
         "loot_table": "minecraft:chests/simple_dungeon",
         "weight": 2,
         "chance": 1.0
-      },
-      {
-        "loot_table": "minecraft:chests/village/village_temple",
-        "weight": 1,
-        "chance": 0.8
       },
       {
         "loot_table": "minecraft:chests/desert_pyramid",

@@ -8,11 +8,7 @@
     "rolls": 2,
     "experience": 600,
     "entries": [
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.03, "components": {"apotheosis:gem": "apotheosis:core/samurai", "apotheosis:purity": "normal"}},
       {"loot_table": "undergarden:chests/depleted_mine/mound", "weight": 1, "chance": 0.1},
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.008, "components": {"apotheosis:gem": "apotheosis:core/warlord", "apotheosis:purity": "flawless"}},
-      {"item": "apothic_enchanting:other_tome", "required_mod": "apothic_enchanting", "chance": 0.025},
-      {"item": "apothic_enchanting:extraction_tome", "required_mod": "apothic_enchanting", "chance": 0.008},
       {"loot_table": "apotheosis:chests/tome_tower", "weight": 1, "chance": 0.12},
       {"loot_table": "apotheosis:chests/chest_valuable", "weight": 1, "chance": 0.08},
       {
