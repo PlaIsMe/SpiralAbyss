@@ -8,10 +8,6 @@
     "rolls": 2,
     "experience": 200,
     "entries": [
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "nbt": {"gem": "apotheosis:core/guardian", "affix_data": {"rarity": "apotheosis:uncommon"}}},
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "nbt": {"gem": "apotheosis:core/lightning", "affix_data": {"rarity": "apotheosis:uncommon"}}},
-      {"item": "apotheosis:helmet_tome", "required_mod": "apotheosis", "chance": 0.025},
-      {"item": "apotheosis:bow_tome", "required_mod": "apotheosis", "chance": 0.025},
       {
         "loot_table": "deeperdarker:chests/ancient_temple_storage",
         "weight": 1,

@@ -8,10 +8,6 @@
     "rolls": 2,
     "experience": 100,
     "entries": [
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "nbt": {"gem": "apotheosis:core/ballast", "affix_data": {"rarity": "apotheosis:common"}}},
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.025, "nbt": {"gem": "apotheosis:core/splendor", "affix_data": {"rarity": "apotheosis:common"}}},
-      {"item": "apotheosis:fishing_tome", "required_mod": "apotheosis", "chance": 0.025},
-      {"item": "apotheosis:boots_tome", "required_mod": "apotheosis", "chance": 0.025},
       {
         "loot_table": "deeperdarker:chests/crystallized_amber",
         "weight": 1,

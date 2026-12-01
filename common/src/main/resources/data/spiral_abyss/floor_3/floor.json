@@ -8,10 +8,6 @@
     "rolls": 2,
     "experience": 300,
     "entries": [
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.035, "nbt": {"gem": "apotheosis:core/brawlers", "affix_data": {"rarity": "apotheosis:uncommon"}}},
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.015, "nbt": {"gem": "apotheosis:core/breach", "affix_data": {"rarity": "apotheosis:rare"}}},
-      {"item": "apotheosis:weapon_tome", "required_mod": "apotheosis", "chance": 0.025},
-      {"item": "apotheosis:pickaxe_tome", "required_mod": "apotheosis", "chance": 0.025},
       {"loot_table": "apotheosis:chests/spawner_brutal", "weight": 1, "chance": 0.12},
       {
         "loot_table": "deeperdarker:chests/ancient_temple_fountain",

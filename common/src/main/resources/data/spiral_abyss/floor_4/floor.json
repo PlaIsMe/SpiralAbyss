@@ -8,10 +8,6 @@
     "rolls": 2,
     "experience": 400,
     "entries": [
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.03, "nbt": {"gem": "apotheosis:core/lunar", "affix_data": {"rarity": "apotheosis:rare"}}},
-      {"item": "apotheosis:gem", "required_mod": "apotheosis", "chance": 0.02, "nbt": {"gem": "apotheosis:core/solar", "affix_data": {"rarity": "apotheosis:rare"}}},
-      {"item": "apotheosis:leggings_tome", "required_mod": "apotheosis", "chance": 0.024},
-      {"item": "apotheosis:scrap_tome", "required_mod": "apotheosis", "chance": 0.018},
       {"loot_table": "apotheosis:chests/spawner_brutal_rotate", "weight": 1, "chance": 0.1},
       {
         "loot_table": "deeperdarker:chests/ancient_temple_secret",
