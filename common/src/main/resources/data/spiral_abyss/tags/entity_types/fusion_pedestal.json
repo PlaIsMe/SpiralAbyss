@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "terramity:sorceress_circe", "required": false},
+    {"id": "terramity:enchanter_merlin", "required": false}
+  ]
+}

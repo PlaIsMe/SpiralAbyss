@@ -68,7 +68,8 @@ public final class MobCatalog extends SimplePreparableReloadListener<MobCatalog.
                               Set<ResourceLocation> ghostMobs, Map<ResourceLocation, List<FloorDefinition.RewardEntry>> rewards,
                               Set<ResourceLocation> suppressedSpawns, Map<ResourceLocation, Set<ResourceLocation>> suppressedFallingBlocks,
                               Map<MobCategory, Map<ResourceLocation, MobScaling.Plan>> scaling,
-                              Map<MobCategory, MobScaling.Plan> defaultScaling, Map<ResourceLocation, BossOptions> bossOptions) {
+                              Map<MobCategory, MobScaling.Plan> defaultScaling, Map<ResourceLocation, BossOptions> bossOptions,
+                              Set<ResourceLocation> phaseOnly, Map<ResourceLocation, ResourceLocation> partnerRoots) {
         public Definitions {
             pools = new Pools(false, pools).entries(); ghostMobs = Set.copyOf(ghostMobs);
             rewards = immutableRewards(rewards); suppressedSpawns = Set.copyOf(suppressedSpawns);
@@ -78,13 +79,15 @@ public final class MobCatalog extends SimplePreparableReloadListener<MobCatalog.
             scaling = Collections.unmodifiableMap(copy);
             defaultScaling = Map.copyOf(defaultScaling);
             bossOptions = Map.copyOf(bossOptions);
+            phaseOnly = Set.copyOf(phaseOnly);
+            partnerRoots = Map.copyOf(partnerRoots);
         }
         public Definitions(Map<MobCategory, List<ResourceLocation>> pools, Equipment equipment,
                            Set<ResourceLocation> ghostMobs, Map<ResourceLocation, List<FloorDefinition.RewardEntry>> rewards,
                            Set<ResourceLocation> suppressedSpawns, Map<ResourceLocation, Set<ResourceLocation>> suppressedFallingBlocks,
                            Map<MobCategory, Map<ResourceLocation, MobScaling.Plan>> scaling,
                            Map<MobCategory, MobScaling.Plan> defaultScaling) {
-            this(pools, equipment, ghostMobs, rewards, suppressedSpawns, suppressedFallingBlocks, scaling, defaultScaling, Map.of());
+            this(pools, equipment, ghostMobs, rewards, suppressedSpawns, suppressedFallingBlocks, scaling, defaultScaling, Map.of(), Set.of(), Map.of());
         }
         public Definitions(Map<MobCategory, List<ResourceLocation>> pools, Equipment equipment,
                            Set<ResourceLocation> ghostMobs, Map<ResourceLocation, List<FloorDefinition.RewardEntry>> rewards) {
@@ -109,6 +112,20 @@ public final class MobCatalog extends SimplePreparableReloadListener<MobCatalog.
             new Equipment(Set.of(), Set.of(), Set.of(), Set.of(), Set.of()), Set.of(), Map.of());
     public static Equipment equipment() { return current.equipment(); }
     public static BossOptions bossOptions(ResourceLocation id) { return current.bossOptions().getOrDefault(id, BossOptions.DEFAULT); }
+    public static ResourceLocation encounterRoot(ResourceLocation id) { return current.partnerRoots().getOrDefault(id, id); }
+
+    /** Expand only for combat and enemy portraits. The cycle, journal and reward pool each keep one slot. */
+    public static List<FloorDefinition.Enemy> initialEnemies(List<FloorDefinition.Enemy> lineup) {
+        if (current.partnerRoots().isEmpty()) return lineup;
+        List<FloorDefinition.Enemy> result = new ArrayList<>();
+        for (var enemy : lineup) {
+            result.add(enemy);
+            var partner = bossOptions(enemy.id()).fusionPartner();
+            if (partner != null) result.add(new FloorDefinition.Enemy(partner, enemy.count(), MobCategory.BOSS,
+                    enemy.stage(), equipment().role(partner)));
+        }
+        return result;
+    }
     public static boolean isBoss(ResourceLocation id) {
         return id != null && current.pools().getOrDefault(MobCategory.BOSS, List.of()).contains(id);
     }
@@ -143,6 +160,12 @@ public final class MobCatalog extends SimplePreparableReloadListener<MobCatalog.
     }
     /** Server encounter policy is separate from registry checks used for metadata and missing-ID warnings. */
     public static boolean selectableMob(ResourceLocation id) {
+        // Old cycle snapshots can still contain a former standalone boss after it becomes a phase.
+        if (current.phaseOnly().contains(id) || current.partnerRoots().containsKey(id) || !allowed(id)) return false;
+        var options = bossOptions(id);
+        return options.fusionPartner() == null || allowed(options.fusionPartner()) && allowed(options.fusionResult());
+    }
+    private static boolean allowed(ResourceLocation id) {
         return availableMob(id) && !AbyssConfig.MOB_BLACKLIST.get().contains(id.toString());
     }
     public static boolean availableMob(ResourceLocation id) {
@@ -298,13 +321,30 @@ public final class MobCatalog extends SimplePreparableReloadListener<MobCatalog.
                     suppressedFallingBlocks.computeIfAbsent(id, unused -> new LinkedHashSet<>()).addAll(blocks));
             pool.rewards().forEach((id, entries) -> rewards.computeIfAbsent(id, unused -> new ArrayList<>()).addAll(entries));
         }
+        Set<ResourceLocation> phaseOnly = new HashSet<>();
+        Map<ResourceLocation, ResourceLocation> partnerRoots = new HashMap<>();
+        bossOptions.forEach((root, options) -> {
+            phaseOnly.addAll(options.phaseMobs());
+            var partner = options.fusionPartner();
+            if (partner != null && partnerRoots.putIfAbsent(partner, root) != null)
+                throw new JsonParseException("Multiple fusion encounters share partner " + partner);
+        });
+        // Ignore legacy duplicate selections without invalidating the other pools on reload.
+        pools.replaceAll((category, ids) -> ids.stream()
+                .filter(id -> !partnerRoots.containsKey(id) && !phaseOnly.contains(id)).toList());
+        rewards.keySet().removeIf(id -> partnerRoots.containsKey(id) || phaseOnly.contains(id));
         return new Definitions(pools, new Equipment(mobType(manager, "armor_mobs"), mobType(manager, "melee_mobs"),
                 mobType(manager, "bow_users"), mobType(manager, "crossbow_users"), mobType(manager, "trident_users"), mobType(manager, "ranged_mobs")),
-                mobType(manager, "ghost_mobs"), rewards, suppressedSpawns, suppressedFallingBlocks, scaling, defaultScaling, bossOptions);
+                mobType(manager, "ghost_mobs"), rewards, suppressedSpawns, suppressedFallingBlocks, scaling, defaultScaling,
+                bossOptions, phaseOnly, partnerRoots);
     }
     @Override protected void apply(Definitions definitions, ResourceManager manager, ProfilerFiller profiler) {
         current = definitions;
         definitions.pools().forEach((category, ids) -> ids.stream().filter(id -> !availableMob(id))
                 .forEach(id -> warnUnavailableMob(id, "data/spiral_abyss/mob_pools/" + category.key() + ".json")));
+        definitions.partnerRoots().forEach((partner, root) -> {
+            for (var id : List.of(partner, bossOptions(root).fusionResult()))
+                if (!availableMob(id)) warnUnavailableMob(id, "fusion encounter " + root);
+        });
     }
 }

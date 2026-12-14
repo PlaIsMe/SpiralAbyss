@@ -203,6 +203,31 @@
         "loot_table": "antarchy:chests/seashell",
         "weight": 1,
         "chance": 0.16
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/temple_of_duality/fairkeeper_chest/easy_combat",
+        "weight": 1,
+        "chance": 0.12
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/temple_of_duality/fairkeeper_chest/easy_puzzle",
+        "weight": 1,
+        "chance": 0.12
+      },
+      {
+        "loot_table": "terramity:chests/catacombs_loot",
+        "weight": 1,
+        "chance": 0.15
+      },
+      {
+        "loot_table": "terramity:chests/suspicious_shrine_loot",
+        "weight": 1,
+        "chance": 0.14
+      },
+      {
+        "loot_table": "terramity:blocks/barrel_gun_loot",
+        "weight": 1,
+        "chance": 0.12
       }
     ]
   }

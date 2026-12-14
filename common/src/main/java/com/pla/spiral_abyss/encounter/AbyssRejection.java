@@ -18,8 +18,11 @@ public final class AbyssRejection {
     private AbyssRejection() {}
 
     public static boolean isRejected(ServerPlayer player, int floor, ResourceLocation id) {
-        return player != null && AbyssConfig.ABYSSAL_REJECTION.get() && (floor == 5 || floor == 6)
-                && MobCatalog.isBoss(id) && !BossProgress.hasDefeated(player, id);
+        if (player == null || !AbyssConfig.ABYSSAL_REJECTION.get() || (floor != 5 && floor != 6)
+                || !MobCatalog.isBoss(id)) return false;
+        // A fusion's opening pair cancels death. Only the combined form awards a vanilla kill.
+        var result = MobCatalog.bossOptions(id).fusionResult();
+        return !BossProgress.hasDefeated(player, result == null ? id : result);
     }
     public static boolean applies(ServerPlayer player, LivingEntity victim) {
         if (player == null || !WaveAllies.waveMob(victim) || !AbyssPlatform.data(victim).hasUUID("spiral_abyss_host")) return false;

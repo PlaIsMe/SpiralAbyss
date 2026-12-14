@@ -2,12 +2,13 @@
   "replace": false,
   "values": [
     {"id": "alexscaves:magnetron", "required": false},
-    {"id": "annoyingvillagers:reaper_herobrine", "required": false},
-    {"id": "annoyingvillagers:glaive_herobrine", "required": false},
-    {"id": "annoyingvillagers:swordsman_herobrine", "required": false},
-    {"id": "annoyingvillagers:aegis_herobrine", "required": false},
-    {"id": "annoyingvillagers:sledgehammer_herobrine", "required": false},
+    {"id": "herobrine_vessels:reaper_herobrine", "required": false},
+    {"id": "herobrine_vessels:glaive_herobrine", "required": false},
+    {"id": "herobrine_vessels:swordsman_herobrine", "required": false},
+    {"id": "herobrine_vessels:aegis_herobrine", "required": false},
+    {"id": "herobrine_vessels:sledgehammer_herobrine", "required": false},
     {"id": "betterend:end_slime", "required": false},
-    {"id": "antarchy:brutalfly", "required": false}
+    {"id": "antarchy:brutalfly", "required": false},
+    {"id": "dungeonnowloading:chaos_spawner", "required": false}
   ]
 }

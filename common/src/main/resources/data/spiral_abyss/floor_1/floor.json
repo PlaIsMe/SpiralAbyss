@@ -141,6 +141,26 @@
         "loot_table": "antarchy:chests/apple_cow_orchard",
         "weight": 1,
         "chance": 0.15
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/labyrinth/horse_gears",
+        "weight": 1,
+        "chance": 0.17
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/labyrinth/arrows",
+        "weight": 1,
+        "chance": 0.14
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/labyrinth/foods",
+        "weight": 1,
+        "chance": 0.14
+      },
+      {
+        "loot_table": "terramity:chests/mudhut_loot",
+        "weight": 1,
+        "chance": 0.14
       }
     ]
   }

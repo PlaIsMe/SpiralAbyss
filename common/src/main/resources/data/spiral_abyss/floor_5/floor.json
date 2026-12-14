@@ -181,6 +181,26 @@
         "loot_table": "undergarden:chests/catacombs",
         "weight": 1,
         "chance": 0.18
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/temple_of_duality/fairkeeper_chest/hard_combat",
+        "weight": 1,
+        "chance": 0.1
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/temple_of_duality/fairkeeper_chest/hard_puzzle",
+        "weight": 1,
+        "chance": 0.1
+      },
+      {
+        "loot_table": "terramity:chests/ancient_outcrop_loot",
+        "weight": 1,
+        "chance": 0.15
+      },
+      {
+        "loot_table": "terramity:chests/chthonian_breach_loot",
+        "weight": 1,
+        "chance": 0.12
       }
     ]
   }

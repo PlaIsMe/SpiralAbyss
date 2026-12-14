@@ -11,6 +11,7 @@ public final class AbyssConfig {
     public static final ForgeConfigSpec.BooleanValue MIX_MOBS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MOB_BLACKLIST;
     public static final ForgeConfigSpec.IntValue RESET_DAYS;
+    public static final ForgeConfigSpec.BooleanValue USE_MINECRAFT_DAY;
     public static final ForgeConfigSpec.BooleanValue BROADCAST_RARE_LOOT;
     public static final ForgeConfigSpec.DoubleValue RARE_REWARD_CHANCE;
     public static final ForgeConfigSpec.BooleanValue ABYSSAL_REJECTION;
@@ -23,14 +24,16 @@ public final class AbyssConfig {
         ABYSSAL_REJECTION = builder.comment("Reduce a player's damage to floor 5/6 bosses by 60% until they defeat that species outside the Abyss.",
                 "Preserves normal boss progression. Disable for packs that intentionally allow Abyss-first boss encounters.")
                 .define("abyssal_rejection", true);
-        RESET_DAYS = builder.comment("Server-wide reset interval in real-world days, including server downtime.",
-                "0 disables automatic resets. Personal resets never change this schedule or the cycle's mob choices.")
+        RESET_DAYS = builder.comment("Server-wide reset interval in days. 0 disables automatic resets.")
                 .defineInRange("reset_days", 20, 0, 36500);
+        USE_MINECRAFT_DAY = builder.comment("True counts Overworld dawns, including skips from sleep or time commands.",
+                "False uses real-world days, including server downtime.")
+                .define("use_minecraft_day", false);
         MIX_MOBS = builder.comment("False: pick one entity ID per category per wave and repeat it for the count.",
                 "True: pick an entity ID independently for every spawn, including across mods.")
                 .define("mix_mobs", false);
         MOB_BLACKLIST = builder.comment("Entity IDs excluded from all Abyss wave selections, including bosses and mini-bosses in normal and Endless modes.",
-                "Example: [\"minecraft:wither\", \"annoyingvillagers:herobrine_clone\"]. Empty allows all configured mobs.")
+                "Example: [\"minecraft:wither\", \"herobrine_vessels:herobrine_clone\"]. Empty allows all configured mobs.")
                 .defineListAllowEmpty(List.of("mob_blacklist"), () -> List.<String>of(), value -> value instanceof String id
                         && ResourceLocation.tryParse(id) != null && id.equals(ResourceLocation.tryParse(id).toString()));
         BROADCAST_RARE_LOOT = builder.comment("Announce successful pickups of rare gold-trail Abyss rewards to every online player.")

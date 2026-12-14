@@ -13,6 +13,7 @@
     {"id": "iceandfire:fire_dragon", "required": false},
     {"id": "iceandfire:ice_dragon", "required": false},
     {"id": "iceandfire:lightning_dragon", "required": false},
-    {"id": "monsterexpansion:rakoth", "required": false}
+    {"id": "monsterexpansion:rakoth", "required": false},
+    {"id": "raidsenhanced:golem_of_last_resort", "required": false}
   ]
 }

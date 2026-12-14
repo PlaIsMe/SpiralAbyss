@@ -90,6 +90,20 @@
     {"id": "antarchy:emperor_scorpion", "required": false},
     {"id": "antarchy:kraken", "required": false},
     {"id": "antarchy:nightmare", "required": false},
-    {"id": "antarchy:toreterror", "required": false}
+    {"id": "antarchy:toreterror", "required": false},
+    {"id": "raidsenhanced:golem_of_last_resort", "required": false},
+    {"id": "raidsenhanced:raid_blimp", "required": false},
+    {"id": "terramity:dungeon_effigy", "required": false},
+    {"id": "terramity:gatmancer", "required": false},
+    {"id": "terramity:duskrok", "required": false},
+    {"id": "terramity:hellrok", "required": false},
+    {"id": "terramity:gob", "required": false},
+    {"id": "terramity:super_sniffer", "required": false},
+    {"id": "terramity:trial_guardian", "required": false},
+    {"id": "terramity:sorceress_circe", "required": false},
+    {"id": "terramity:enchanter_merlin", "required": false},
+    {"id": "terramity:gundalf", "required": false},
+    {"id": "terramity:virtue", "required": false},
+    {"id": "terramity:ultra_sniffer", "required": false}
   ]
 }

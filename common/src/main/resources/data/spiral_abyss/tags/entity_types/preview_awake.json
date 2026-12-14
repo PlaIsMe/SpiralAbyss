@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "dungeonnowloading:scuttle", "required": false},
+    {"id": "dungeonnowloading:ballista_golem", "required": false}
+  ]
+}

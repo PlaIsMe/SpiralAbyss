@@ -252,6 +252,7 @@ public final class FloorController {
         }
         if (stages.enemies().isEmpty()) {
             if (!settled) return;
+            if (reinforcements.missingFusion()) { fail("spawn_failed"); return; }
             // Boss cleanup retracts visibly before any next stage or final-wave payout.
             if (bossEnvironments.cleaning()) return;
             LogUtils.getLogger().debug("Floor {} wave {} type {} stage {}/{} cleared", currentFloor(), currentWave(), selectedWaveType, stages.index() + 1, stages.size());
@@ -274,26 +275,30 @@ public final class FloorController {
 
     private boolean startWave(ServerPlayer target) {
         try {
+            List<FloorDefinition.Enemy> lineup;
             if (session.endless()) {
                 endlessLooted = false;
                 int wave = waveIndex + 1;
                 session.endlessProgress().saveEndlessWave(wave);
                 var selected = EndlessWaves.select(wave, session.endlessSeed(wave), FloorCatalog.waveTypes().values(),
                         MobCatalog.snapshot(), equipment);
-                stages.prepare(selected.enemies()); selectedWaveType = selected.type();
+                lineup = selected.enemies(); selectedWaveType = selected.type();
                 gear = GearConfig.loadEndless(wave);
                 partyScale = FloorRewards.partyScale(session.participants().size());
                 runId = UUID.randomUUID();
             } else {
                 var wave = floor.waves().get(waveIndex);
-                stages.prepare(session.cycleLineup(currentFloor(), currentWave(), wave));
+                lineup = session.cycleLineup(currentFloor(), currentWave(), wave);
                 selectedWaveType = session.selectedWaveType(currentFloor(), currentWave(), wave);
             }
+            stages.prepare(MobCatalog.initialEnemies(lineup));
             waveEquipment = new WaveEquipment(equipment, gear, level.random);
             waveEnemies = stages.total();
             spawnStage(target);
             // Spawning is synchronous: capture starting equipment before the first combat tick.
-            challengeTracker = session.endless() ? null : new ChallengeTracker(session, challenges, waveEnemies);
+            // A fusion yields one qualifying death for the original boss slot.
+            challengeTracker = session.endless() ? null : new ChallengeTracker(session, challenges,
+                    lineup.stream().mapToInt(FloorDefinition.Enemy::count).sum());
             clock.start(WaveChallenges.TIME_LIMIT_TICKS);
             state = State.RUNNING;
             session.refreshDisplay();
@@ -311,7 +316,7 @@ public final class FloorController {
             LogUtils.getLogger().debug("Floor {} wave {} type {} stage {}/{} starting: {}", currentFloor(), currentWave(), selectedWaveType, stages.index() + 1, stages.size(), composition);
             var created = spawner.spawn(level, center, target, composition, runId,
                     waveEquipment, currentFloor(), partyScale, mobScaling, session.endless() ? waveIndex + 1 : 0);
-            created.forEach(mob -> encounteredMobs.add(AbyssRegistries.ENTITY_TYPES.getKey(mob.getType())));
+            created.forEach(mob -> encounteredMobs.add(MobCatalog.encounterRoot(AbyssRegistries.ENTITY_TYPES.getKey(mob.getType()))));
             created.forEach(mob -> AbyssPlatform.data(mob).putUUID("spiral_abyss_host", session.host()));
             reinforcements.begin(created);
             return created;

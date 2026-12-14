@@ -19,10 +19,16 @@ import java.nio.charset.StandardCharsets;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-/** World-wide wall clock and mob pool snapshot, saved atomically with player progress. */
+/** World-wide reset schedule and mob pool snapshot, saved atomically with player progress. */
 public final class AbyssCycle {
-    public static final long DAY_MILLIS = 86_400_000L;
+    private static final long DAY_MILLIS = 86_400_000L;
+    private static final long DAY_TICKS = 24_000L;
+    private static final long MILLIS_PER_TICK = 50L;
+    private static final long UNSET_RESET_START = Long.MIN_VALUE;
     private long startedAt;
+    // Wall-clock milliseconds in real-world mode, Overworld dawn in Minecraft mode.
+    private long resetStartedAt;
+    private boolean minecraftDays;
     private long seed;
     private MobCatalog.Pools pools;
     private ResourceLocation floorFiveBoss, floorSixBoss;
@@ -35,15 +41,33 @@ public final class AbyssCycle {
     /** Persisted cycle identity for visual choices; independent of the moving countdown. */
     public long bannerPoseSeed() { return startedAt; }
     public MobCatalog.Pools pools() { return pools; }
-    public long deadline(int days) { return days <= 0 ? -1 : startedAt + days * DAY_MILLIS; }
-    public long remainingMillis(long now, int days) { return days <= 0 ? -1 : Math.max(0, deadline(days) - now); }
+    private long interval(int days) { return days * (minecraftDays ? DAY_TICKS : DAY_MILLIS); }
+    private long deadline(int days) { return resetStartedAt + interval(days); }
+    public long remainingMillis(long now, int days) {
+        if (days <= 0) return -1;
+        long remaining = Math.max(0, deadline(days) - now);
+        return minecraftDays ? remaining * MILLIS_PER_TICK : remaining;
+    }
     public boolean due(long now, int days) { return initialized() && days > 0 && now >= deadline(days); }
     public long nextStart(long now, int days) {
-        long interval = days * DAY_MILLIS;
-        return startedAt + Math.max(1, (now - startedAt) / interval) * interval;
+        long interval = interval(days);
+        return resetStartedAt + Math.max(1, (now - resetStartedAt) / interval) * interval;
     }
-    public void start(long now, long newSeed, MobCatalog.Pools snapshot) {
-        startedAt = now; seed = newSeed; pools = snapshot; lineups.clear(); selectedTypes.clear(); activeLineups.clear(); challenges.clear();
+    private static long resetAnchor(boolean useMinecraftDay, long now) {
+        return useMinecraftDay && now != UNSET_RESET_START ? now - Math.floorMod(now, DAY_TICKS) : now;
+    }
+    public boolean updateResetClock(boolean useMinecraftDay, long now) {
+        if (minecraftDays == useMinecraftDay && resetStartedAt != UNSET_RESET_START) return false;
+        // Switching units starts a new countdown without starting a new cycle.
+        minecraftDays = useMinecraftDay;
+        resetStartedAt = resetAnchor(useMinecraftDay, now);
+        return true;
+    }
+    public void start(long wallTime, long resetStart, boolean useMinecraftDay, long newSeed, MobCatalog.Pools snapshot) {
+        startedAt = wallTime;
+        resetStartedAt = resetAnchor(useMinecraftDay, resetStart);
+        minecraftDays = useMinecraftDay;
+        seed = newSeed; pools = snapshot; lineups.clear(); selectedTypes.clear(); activeLineups.clear(); challenges.clear();
         floorFiveBoss = null; floorSixBoss = null; floorSixFinalBoss = null; floorSixFinalSecondBoss = null;
     }
     public List<Challenge> challenges(FloorDefinition floor, ChallengePlan.Context context, ChallengeCatalog.Snapshot catalog) {
@@ -244,6 +268,7 @@ public final class AbyssCycle {
         CompoundTag tag = new CompoundTag();
         if (!initialized()) return tag;
         tag.putLong("StartedAt", startedAt); tag.putLong("Seed", seed); tag.putBoolean("MixMobs", pools.mixMobs());
+        tag.putLong(minecraftDays ? "ResetStartedDayTime" : "ResetStartedAt", resetStartedAt);
         if (floorFiveBoss != null) tag.putString("FloorFiveBoss", floorFiveBoss.toString());
         if (floorSixBoss != null) tag.putString("FloorSixBoss", floorSixBoss.toString());
         if (floorSixFinalBoss != null) tag.putString("FloorSixFinalBoss", floorSixFinalBoss.toString());
@@ -293,7 +318,15 @@ public final class AbyssCycle {
             }
             entries.put(category, ids);
         }
-        cycle.start(tag.getLong("StartedAt"), tag.getLong("Seed"), new MobCatalog.Pools(tag.getBoolean("MixMobs"), entries));
+        long startedAt = tag.getLong("StartedAt");
+        boolean hasDayTime = tag.contains("ResetStartedDayTime", Tag.TAG_LONG);
+        long resetStart = startedAt;
+        if (hasDayTime) resetStart = tag.getLong("ResetStartedDayTime");
+        // The previous Minecraft-day implementation stored game ticks, which have a different origin.
+        else if (tag.getBoolean("UseMinecraftDay")) resetStart = UNSET_RESET_START;
+        else if (tag.contains("ResetStartedAt", Tag.TAG_LONG)) resetStart = tag.getLong("ResetStartedAt");
+        cycle.start(startedAt, resetStart, hasDayTime, tag.getLong("Seed"),
+                new MobCatalog.Pools(tag.getBoolean("MixMobs"), entries));
         cycle.floorFiveBoss = tag.contains("FloorFiveBoss", Tag.TAG_STRING) ? ResourceLocation.tryParse(tag.getString("FloorFiveBoss")) : null;
         cycle.floorSixBoss = tag.contains("FloorSixBoss", Tag.TAG_STRING) ? ResourceLocation.tryParse(tag.getString("FloorSixBoss")) : null;
         cycle.floorSixFinalBoss = tag.contains("FloorSixFinalBoss", Tag.TAG_STRING) ? ResourceLocation.tryParse(tag.getString("FloorSixFinalBoss")) : null;

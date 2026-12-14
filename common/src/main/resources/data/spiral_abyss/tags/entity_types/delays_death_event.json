@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     {"id": "illageandspillage:magispeller", "required": false},
-    {"id": "illageandspillage:spiritcaller", "required": false}
+    {"id": "illageandspillage:spiritcaller", "required": false},
+    {"id": "dungeonnowloading:chaos_spawner", "required": false}
   ]
 }

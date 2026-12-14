@@ -164,6 +164,21 @@
         "loot_table": "antarchy:chests/undertrial_vault",
         "weight": 1,
         "chance": 0.08
+      },
+      {
+        "loot_table": "terramity:chests/infested_lab_loot",
+        "weight": 1,
+        "chance": 0.12
+      },
+      {
+        "loot_table": "terramity:chests/chthonic_dungeon_loot",
+        "weight": 1,
+        "chance": 0.1
+      },
+      {
+        "loot_table": "terramity:blocks/trial_spire_chest_loot",
+        "weight": 1,
+        "chance": 0.1
       }
     ]
   }

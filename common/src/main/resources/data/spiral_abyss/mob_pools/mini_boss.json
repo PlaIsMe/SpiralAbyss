@@ -89,10 +89,10 @@
   "iceandfire:troll",
   "eeeabsmobs:immortal_executioner",
   "eeeabsmobs:relic_earthshaker",
-  "annoyingvillagers:herobrine_clone",
-  "annoyingvillagers:shadow_herobrine_clone",
-  "annoyingvillagers:herobrine_7",
-  "annoyingvillagers:armored_herobrine",
+  "herobrine_vessels:herobrine_clone",
+  "herobrine_vessels:shadow_herobrine_clone",
+  "herobrine_vessels:herobrine_7",
+  "herobrine_vessels:armored_herobrine",
   "eeeabsmobs:corpse_warlock",
   "deeperdarker:stalker",
   "adventurez:soul_reaper",
@@ -119,5 +119,12 @@
   "divinerpg:zoragon",
   "antarchy:molevore",
   "undergarden:rotbeast",
-  "antarchy:flytrap"
+  "antarchy:flytrap",
+  "raidsenhanced:zapper",
+  "raidsenhanced:golem_of_last_resort",
+  "raidsenhanced:raid_blimp",
+  "dungeonnowloading:ballista_golem",
+  "dungeonnowloading:spawner_carrier",
+  "terramity:duskrok",
+  "terramity:hellrok"
 ]

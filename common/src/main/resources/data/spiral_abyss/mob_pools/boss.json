@@ -1153,7 +1153,7 @@
     }
   ],
   [
-    "annoyingvillagers:null",
+    "herobrine_vessels:null",
     {"spawn_nbt": "{NeverRecall:1b}"},
     {
       "environment": ["minecraft:grass_block"],
@@ -1162,11 +1162,11 @@
       "decoration_chance": 0.035
     },
     {
-      "item": "annoyingvillagers:null_weapon"
+      "item": "herobrine_vessels:null_weapon"
     }
   ],
   [
-    "annoyingvillagers:shadow_herobrine",
+    "herobrine_vessels:shadow_herobrine",
     {"spawn_nbt": "{NeverRecall:1b}"},
     {
       "environment": ["minecraft:grass_block"],
@@ -1175,11 +1175,11 @@
       "decoration_chance": 0.035
     },
     {
-      "item": "annoyingvillagers:herobrine_ender_eye"
+      "item": "herobrine_vessels:herobrine_ender_eye"
     }
   ],
   [
-    "annoyingvillagers:swordsman_herobrine",
+    "herobrine_vessels:swordsman_herobrine",
     {"spawn_nbt": "{NeverRecall:1b}"},
     {
       "environment": ["minecraft:grass_block"],
@@ -1188,12 +1188,12 @@
       "decoration_chance": 0.035
     },
     {
-      "item": "annoyingvillagers:demoniac_voltage_reaver",
+      "item": "herobrine_vessels:demoniac_voltage_reaver",
       "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3, "minecraft:mending": 1}
     }
   ],
   [
-    "annoyingvillagers:glaive_herobrine",
+    "herobrine_vessels:glaive_herobrine",
     {"spawn_nbt": "{NeverRecall:1b}"},
     {
       "environment": ["minecraft:grass_block"],
@@ -1202,12 +1202,12 @@
       "decoration_chance": 0.035
     },
     {
-      "item": "annoyingvillagers:ender_glaive",
+      "item": "herobrine_vessels:ender_glaive",
       "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3, "minecraft:mending": 1}
     }
   ],
   [
-    "annoyingvillagers:reaper_herobrine",
+    "herobrine_vessels:reaper_herobrine",
     {"spawn_nbt": "{NeverRecall:1b}"},
     {
       "environment": ["minecraft:grass_block"],
@@ -1216,12 +1216,12 @@
       "decoration_chance": 0.035
     },
     {
-      "item": "annoyingvillagers:ender_slayer_scythe",
+      "item": "herobrine_vessels:ender_slayer_scythe",
       "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3, "minecraft:mending": 1}
     }
   ],
   [
-    "annoyingvillagers:aegis_herobrine",
+    "herobrine_vessels:aegis_herobrine",
     {"spawn_nbt": "{NeverRecall:1b}"},
     {
       "environment": ["minecraft:grass_block"],
@@ -1230,12 +1230,12 @@
       "decoration_chance": 0.035
     },
     {
-      "item": "annoyingvillagers:ender_aegis",
+      "item": "herobrine_vessels:ender_aegis",
       "enchantment": {"minecraft:unbreaking": 3, "minecraft:mending": 1}
     }
   ],
   [
-    "annoyingvillagers:sledgehammer_herobrine",
+    "herobrine_vessels:sledgehammer_herobrine",
     {"spawn_nbt": "{NeverRecall:1b}"},
     {
       "environment": ["minecraft:grass_block"],
@@ -1244,7 +1244,7 @@
       "decoration_chance": 0.035
     },
     {
-      "item": "annoyingvillagers:obsidian_sledgehammer",
+      "item": "herobrine_vessels:obsidian_sledgehammer",
       "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3, "minecraft:mending": 1}
     }
   ],
@@ -1896,6 +1896,90 @@
     {
       "item": "undergarden:forgotten_battleaxe",
       "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3}
+    }
+  ],
+  [
+    "dungeonnowloading:chaos_spawner",
+    {"spawn_y_offset": 1, "spawn_integers": {"AwakeningTicks": 160}},
+    {
+      "environment": ["minecraft:cobblestone", "minecraft:polished_andesite", "minecraft:stone_bricks", "minecraft:crying_obsidian"],
+      "decoration_placement": "flat_room_box"
+    },
+    {
+      "item": "dungeonnowloading:life_stealer",
+      "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3, "dungeonnowloading:sacrifice": 3}
+    }
+  ],
+  [
+    "terramity:gob",
+    {"preview_animation": {"name": "idle", "time_seconds": 1}},
+    {
+      "environment": ["minecraft:spruce_planks", "minecraft:stripped_dark_oak_wood", "minecraft:smooth_stone"],
+      "decoration_placement": "flat_room"
+    },
+    {
+      "item": "terramity:gobs_claymore",
+      "enchantment": {"minecraft:sharpness": 5, "minecraft:unbreaking": 3}
+    }
+  ],
+  [
+    "terramity:super_sniffer",
+    {"preview_animation": {"name": "idle", "time_seconds": 1}, "phase_mobs": ["terramity:ultra_sniffer"]},
+    {
+      "environment": ["minecraft:obsidian", "minecraft:crying_obsidian"],
+      "decoration_placement": "flat_room",
+      "block_place": [
+        {"block": "minecraft:obsidian", "offset": [-10, 0, -10]},
+        {"block": "minecraft:obsidian", "offset": [-10, 1, -10]},
+        {"block": "minecraft:obsidian", "offset": [-10, 2, -10]},
+        {"block": "minecraft:obsidian", "offset": [10, 0, -10]},
+        {"block": "minecraft:obsidian", "offset": [10, 1, -10]},
+        {"block": "minecraft:obsidian", "offset": [10, 2, -10]},
+        {"block": "minecraft:obsidian", "offset": [-10, 0, 10]},
+        {"block": "minecraft:obsidian", "offset": [-10, 1, 10]},
+        {"block": "minecraft:obsidian", "offset": [-10, 2, 10]},
+        {"block": "minecraft:obsidian", "offset": [10, 0, 10]},
+        {"block": "minecraft:obsidian", "offset": [10, 1, 10]},
+        {"block": "minecraft:obsidian", "offset": [10, 2, 10]}
+      ]
+    },
+    {
+      "item": "terramity:giant_sniffers_hoof"
+    }
+  ],
+  [
+    "terramity:trial_guardian",
+    {"preview_animation": {"name": "idle", "time_seconds": 1}},
+    {
+      "environment": ["terramity:dungeon_tiles", "terramity:dungeon_bricks", "terramity:chiseled_dungeon_block", "terramity:cracked_dungeon_tiles"],
+      "decoration_placement": "flat_room"
+    },
+    {
+      "item": "terramity:perish_staff",
+      "enchantment": {"minecraft:unbreaking": 3}
+    }
+  ],
+  [
+    "terramity:sorceress_circe",
+    {"preview_animation": {"name": "idle", "time_seconds": 1}, "fusion_partner": "terramity:enchanter_merlin", "phase_mobs": ["terramity:gundalf"]},
+    {
+      "environment": ["terramity:reinforced_blackstone_bricks", "terramity:reinforced_blackstone", "terramity:reinforced_red_nether_bricks"],
+      "decoration_placement": "flat_room"
+    },
+    {
+      "item": "terramity:fortunes_favor",
+      "enchantment": {"terramity:sharper_rounds": 5, "terramity:bottomless_magazine": 3, "minecraft:unbreaking": 3}
+    }
+  ],
+  [
+    "terramity:virtue",
+    {"preview_animation": {"name": "idle", "time_seconds": 1}},
+    {
+      "environment": ["minecraft:grass_block", "minecraft:smooth_quartz", "minecraft:quartz_bricks"],
+      "decoration_placement": "flat_room"
+    },
+    {
+      "item": "terramity:archangel_halo"
     }
   ]
 ]

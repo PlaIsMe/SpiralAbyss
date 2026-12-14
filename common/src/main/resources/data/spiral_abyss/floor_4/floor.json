@@ -202,6 +202,31 @@
         "loot_table": "antarchy:chests/trayaurus_lab/trayaurus_lab",
         "weight": 1,
         "chance": 0.16
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/labyrinth/reward",
+        "weight": 1,
+        "chance": 0.14
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/temple_of_duality/fairkeeper_chest/normal_combat",
+        "weight": 1,
+        "chance": 0.11
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/temple_of_duality/fairkeeper_chest/normal_puzzle",
+        "weight": 1,
+        "chance": 0.11
+      },
+      {
+        "loot_table": "terramity:chests/overgrown_facility_loot",
+        "weight": 1,
+        "chance": 0.13
+      },
+      {
+        "loot_table": "terramity:chests/subterranean_shrine_loot",
+        "weight": 1,
+        "chance": 0.14
       }
     ]
   }
