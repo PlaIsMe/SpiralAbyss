@@ -57,12 +57,29 @@ public final class AbyssParties {
     public PortalParties portals() { return portals; }
     public AbyssCycle cycle() {
         if (!data.cycle().initialized()) {
-            data.cycle().start(System.currentTimeMillis(), ThreadLocalRandom.current().nextLong(), MobCatalog.snapshot());
-            data.setDirty();
+            boolean minecraftDays = AbyssConfig.USE_MINECRAFT_DAY.get();
+            startCycle(minecraftDays, resetClockNow(minecraftDays));
         }
         return data.cycle();
     }
-    public long resetRemainingMillis() { return cycle().remainingMillis(System.currentTimeMillis(), AbyssConfig.RESET_DAYS.get()); }
+    private long resetClockNow(boolean minecraftDays) {
+        return minecraftDays ? server.overworld().getDayTime() : System.currentTimeMillis();
+    }
+    private AbyssCycle resetSchedule(boolean minecraftDays, long now) {
+        var cycle = cycle();
+        if (cycle.updateResetClock(minecraftDays, now)) data.setDirty();
+        return cycle;
+    }
+    private void startCycle(boolean minecraftDays, long resetStart) {
+        long wallTime = minecraftDays ? System.currentTimeMillis() : resetStart;
+        data.cycle().start(wallTime, resetStart, minecraftDays, ThreadLocalRandom.current().nextLong(), MobCatalog.snapshot());
+        data.setDirty();
+    }
+    public long resetRemainingMillis() {
+        boolean minecraftDays = AbyssConfig.USE_MINECRAFT_DAY.get();
+        long now = resetClockNow(minecraftDays);
+        return resetSchedule(minecraftDays, now).remainingMillis(now, AbyssConfig.RESET_DAYS.get());
+    }
     public void prepareCycle() {
         var cycle = cycle();
         var fallback = MobCatalog.snapshot();
@@ -104,14 +121,17 @@ public final class AbyssParties {
         data.setDirty();
         return result;
     }
-    public void resetGlobal() { resetGlobal(System.currentTimeMillis()); }
-    private void resetGlobal(long cycleStart) {
+    public void resetGlobal() {
+        boolean minecraftDays = AbyssConfig.USE_MINECRAFT_DAY.get();
+        resetGlobal(minecraftDays, resetClockNow(minecraftDays));
+    }
+    private void resetGlobal(boolean minecraftDays, long cycleStart) {
         // Stop combat and payout before clearing every profile, including offline players.
         server.getPlayerList().getPlayers().forEach(player -> profile(player.getUUID()));
         for (ArenaSession session : List.copyOf(sessions.values())) retire(session);
         portals.invalidateAll();
         data.resetAllProgress();
-        cycle().start(cycleStart, ThreadLocalRandom.current().nextLong(), MobCatalog.snapshot());
+        startCycle(minecraftDays, cycleStart);
         prepareCycle();
         data.setDirty();
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -585,9 +605,11 @@ public final class AbyssParties {
     }
     public void tick() {
         if (FlashbackCompat.isReplayServer(server)) return;
-        long now = System.currentTimeMillis();
+        boolean minecraftDays = AbyssConfig.USE_MINECRAFT_DAY.get();
+        long now = resetClockNow(minecraftDays);
         int days = AbyssConfig.RESET_DAYS.get();
-        if (cycle().due(now, days)) resetGlobal(cycle().nextStart(now, days));
+        var cycle = resetSchedule(minecraftDays, now);
+        if (cycle.due(now, days)) resetGlobal(minecraftDays, cycle.nextStart(now, days));
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             returnAfterDisconnect(player);
             returnAfterCycleReset(player);

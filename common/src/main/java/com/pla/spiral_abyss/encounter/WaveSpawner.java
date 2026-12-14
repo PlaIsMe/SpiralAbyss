@@ -5,6 +5,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import com.pla.spiral_abyss.encounter.data.FloorDefinition;
 import com.pla.spiral_abyss.encounter.data.MobCatalog;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
@@ -29,6 +32,8 @@ public final class WaveSpawner {
     public static final String RUN_TAG = "spiral_abyss_run";
     public static final String DAMAGE_TAG = "spiral_abyss_damage_scale";
     public static final String BOSS_TAG = "spiral_abyss_wave_boss";
+    private static final TagKey<EntityType<?>> FUSION_PEDESTAL = TagKey.create(Registries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath("spiral_abyss", "fusion_pedestal"));
     public List<LivingEntity> spawn(ServerLevel level, Vec3 center, ServerPlayer target,
                            List<FloorDefinition.Enemy> composition, UUID runId,
                            WaveEquipment equipment, int floor, double partyScale,
@@ -40,11 +45,12 @@ public final class WaveSpawner {
                            WaveEquipment equipment, int floor, double partyScale,
                            MobCatalog.ScalingSnapshot scaling, int endlessWave) {
         // Recheck explicit definitions and staged lineups captured before a config change.
-        for (var entry : composition) if (!MobCatalog.selectableMob(entry.id()))
+        for (var entry : composition) if (!MobCatalog.selectableMob(MobCatalog.encounterRoot(entry.id())))
             throw new IllegalArgumentException(entry.id() + " is unavailable or blacklisted in mob_blacklist");
         List<LivingEntity> created = new ArrayList<>();
         try {
             for (var entry : composition) {
+                var root = MobCatalog.encounterRoot(entry.id());
                 EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(entry.id());
                 for (int i = 0; i < entry.count(); i++) {
                     Entity entity = type == null ? null : type.create(level);
@@ -60,7 +66,16 @@ public final class WaveSpawner {
                     SpawnGroupData group = mob instanceof Zombie ? new Zombie.ZombieGroupData(false, false) : null;
                     if (mob instanceof Mob ai) ai.finalizeSpawn(level, level.getCurrentDifficultyAt(BlockPos.containing(center)),
                             MobSpawnType.COMMAND, group);
-                    MobSpawnData.apply(mob, MobSpawnData.parse(MobCatalog.bossOptions(entry.id()).spawnNbt()));
+                    var overrides = MobSpawnData.parse(MobCatalog.bossOptions(entry.id()).spawnNbt());
+                    if (type.is(FUSION_PEDESTAL)) {
+                        // Supply the native fusion anchor without a usable summoning block or a 127³ block scan.
+                        BlockPos anchor = BlockPos.containing(center);
+                        overrides.putBoolean("DatapFound", true);
+                        overrides.putInt("DatapX", anchor.getX());
+                        overrides.putInt("DatapY", anchor.getY());
+                        overrides.putInt("DatapZ", anchor.getZ());
+                    }
+                    MobSpawnData.apply(mob, overrides);
                     var initialState = MobCatalog.bossOptions(entry.id()).spawnIntegers();
                     if (!initialState.isEmpty()) {
                         var saved = new CompoundTag();
@@ -87,6 +102,8 @@ public final class WaveSpawner {
                     mob.stopRiding();
                     if (mob instanceof Mob ai) ai.setPersistenceRequired();
                     AbyssPlatform.data(mob).putUUID(RUN_TAG, runId);
+                    if (!root.equals(entry.id()))
+                        AbyssPlatform.data(mob).putString(EncounterReinforcements.PHASE_BOSS, root.toString());
                     AbyssPlatform.data(mob).putBoolean(BOSS_TAG,
                             entry.category() == MobCategory.BOSS);
                     if (MobCatalog.bossOptions(entry.id()).hideBossBar())
@@ -100,7 +117,7 @@ public final class WaveSpawner {
                     if (endlessWave > 0) WaveScaling.applyEndless(mob, endlessWave, entry.category(), partyScale);
                     else {
                         if (mob instanceof Mob ai) AbyssPlatform.applyInvader(ai, target, entry.category(), floor);
-                        WaveScaling.apply(mob, floor, entry.category(), entry.id(), partyScale, scaling);
+                        WaveScaling.apply(mob, floor, entry.category(), root, partyScale, scaling);
                     }
                     WaveAllies.add(mob);
                 }

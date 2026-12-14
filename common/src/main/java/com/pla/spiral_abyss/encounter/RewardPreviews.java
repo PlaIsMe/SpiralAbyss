@@ -5,6 +5,7 @@ import com.google.gson.*;
 import com.pla.spiral_abyss.encounter.data.FloorDefinition;
 import com.pla.spiral_abyss.encounter.data.MobCatalog;
 import com.pla.spiral_abyss.network.AbyssNetwork.RewardPreview;
+import com.pla.spiral_abyss.platform.AbyssPlatform;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -21,7 +22,7 @@ import com.mojang.serialization.JsonOps;
 public final class RewardPreviews {
     public static final int MAX_REWARDS = 128, MAX_CONTENTS = 128;
     private final MinecraftServer server;
-
+    private final Map<ResourceLocation, List<ResourceLocation>> modifierItems;
     private final Map<ResourceLocation, Contents> cache = new HashMap<>();
     private record Contents(List<ResourceLocation> items, boolean incomplete) {}
     private record PreviewKey(ResourceLocation id, boolean item, boolean rare,
@@ -32,7 +33,10 @@ public final class RewardPreviews {
         boolean incomplete;
         int nodes;
     }
-    public RewardPreviews(MinecraftServer server) { this.server = server; }
+    public RewardPreviews(MinecraftServer server) {
+        this.server = server;
+        this.modifierItems = AbyssPlatform.lootModifierPreviewItems(server.getResourceManager());
+    }
 
     public List<RewardPreview> floor(FloorDefinition.Rewards base, Set<ResourceLocation> enemies) {
         var rewards = FloorRewards.withMobRewards(base, enemies, MobCatalog.rewards());
@@ -60,7 +64,9 @@ public final class RewardPreviews {
                         icon, entry.rare() ? rareChance : 0));
             } else if (table(entry.id()) != null) {
                 Contents contents = cache.computeIfAbsent(entry.id(), id -> {
-                    Scan scan = new Scan(); scanTable(id, scan, 0);
+                    Scan scan = new Scan();
+                    modifierItems.getOrDefault(id, List.of()).forEach(item -> add(item, scan));
+                    scanTable(id, scan, 0);
                     return new Contents(List.copyOf(scan.items), scan.incomplete);
                 });
                 double chance = tableWeight > 0 ? tableChances.getOrDefault(entry.id(), 0.0) / tableWeight : 0;

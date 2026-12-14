@@ -165,6 +165,31 @@
         "loot_table": "antarchy:chests/jens_house/bedroom",
         "weight": 1,
         "chance": 0.18
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/labyrinth/potion_bow",
+        "weight": 1,
+        "chance": 0.16
+      },
+      {
+        "loot_table": "dungeonnowloading:chests/labyrinth/flame_bow",
+        "weight": 1,
+        "chance": 0.13
+      },
+      {
+        "loot_table": "terramity:chests/fire_lookout_tower_loot",
+        "weight": 1,
+        "chance": 0.14
+      },
+      {
+        "loot_table": "terramity:chests/snow_fort_loot",
+        "weight": 1,
+        "chance": 0.14
+      },
+      {
+        "loot_table": "terramity:blocks/cardboard_gun_loot",
+        "weight": 1,
+        "chance": 0.13
       }
     ]
   }

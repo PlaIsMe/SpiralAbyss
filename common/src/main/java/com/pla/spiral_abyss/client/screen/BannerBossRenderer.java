@@ -52,6 +52,8 @@ final class BannerBossRenderer {
             Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("spiral_abyss", "preview_adult_age_ticks"));
     private static final TagKey<EntityType<?>> PREVIEW_NATIVE_SCALE = TagKey.create(
             Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("spiral_abyss", "preview_native_scale"));
+    private static final TagKey<EntityType<?>> PREVIEW_AWAKE = TagKey.create(
+            Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("spiral_abyss", "preview_awake"));
     private final Map<ResourceLocation, LivingEntity> entities = new HashMap<>();
     private final Map<ResourceLocation, TextureTarget> portraits = new HashMap<>();
     private final Map<ResourceLocation, PreviewAnimation> animations = new HashMap<>();
@@ -72,6 +74,10 @@ final class BannerBossRenderer {
         // Its native float Scale contract is shared with CE; no AI tick/finalizeSpawn is needed.
         if (entity.getType().is(PREVIEW_NATIVE_SCALE))
             MobSpawnData.apply(entity, MobSpawnData.parse("{Scale:3.0f,Ancient:1b}"));
+        // These renderers hide the entity in its default slumbering state.
+        // The native boolean save field selects the awake pose on the screen's copy.
+        if (entity.getType().is(PREVIEW_AWAKE))
+            MobSpawnData.apply(entity, MobSpawnData.parse("{Slumbering:0b}"));
         if (!entity.getType().is(PREVIEW_UPRIGHT_NORMALS)) return;
         // Tagged models expose these public Vec3 fields, normally initialized
         // by ticking. Give unspawned previews a valid upright orientation.

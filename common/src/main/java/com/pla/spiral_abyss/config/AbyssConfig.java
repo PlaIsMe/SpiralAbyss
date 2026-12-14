@@ -11,6 +11,7 @@ public final class AbyssConfig {
     public static final ModConfigSpec.BooleanValue MIX_MOBS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> MOB_BLACKLIST;
     public static final ModConfigSpec.IntValue RESET_DAYS;
+    public static final ModConfigSpec.BooleanValue USE_MINECRAFT_DAY;
     public static final ModConfigSpec.BooleanValue BROADCAST_RARE_LOOT;
     public static final ModConfigSpec.DoubleValue RARE_REWARD_CHANCE;
     public static final ModConfigSpec.BooleanValue ABYSSAL_REJECTION;
@@ -23,9 +24,11 @@ public final class AbyssConfig {
         ABYSSAL_REJECTION = builder.comment("Reduce a player's damage to floor 5/6 bosses by 60% until they defeat that species outside the Abyss.",
                 "Preserves normal boss progression. Disable for packs that intentionally allow Abyss-first boss encounters.")
                 .define("abyssal_rejection", true);
-        RESET_DAYS = builder.comment("Server-wide reset interval in real-world days, including server downtime.",
-                "0 disables automatic resets. Personal resets never change this schedule or the cycle's mob choices.")
+        RESET_DAYS = builder.comment("Server-wide reset interval in days. 0 disables automatic resets.")
                 .defineInRange("reset_days", 20, 0, 36500);
+        USE_MINECRAFT_DAY = builder.comment("True counts Overworld dawns, including skips from sleep or time commands.",
+                "False uses real-world days, including server downtime.")
+                .define("use_minecraft_day", false);
         MIX_MOBS = builder.comment("False: pick one entity ID per category per wave and repeat it for the count.",
                 "True: pick an entity ID independently for every spawn, including across mods.")
                 .define("mix_mobs", false);

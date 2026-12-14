@@ -16,6 +16,8 @@
     {"id": "fdbosses:geburah", "required": false},
     {"id": "antarchy:worm", "required": false},
     {"id": "antarchy:molevore", "required": false},
-    {"id": "antarchy:nightmare", "required": false}
+    {"id": "antarchy:nightmare", "required": false},
+    {"id": "dungeonnowloading:chaos_spawner", "required": false},
+    {"id": "terramity:spirit_bomb", "required": false}
   ]
 }

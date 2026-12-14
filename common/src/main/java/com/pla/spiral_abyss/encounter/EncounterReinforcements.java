@@ -46,6 +46,7 @@ public final class EncounterReinforcements {
     };
     private final ArenaSession session;
     private final Map<ResourceLocation, LivingEntity> phases = new HashMap<>();
+    private final Map<ResourceLocation, Integer> pendingFusions = new HashMap<>();
     private final Set<UUID> roots = new HashSet<>();
 
     public EncounterReinforcements(ArenaSession session) { this.session = session; }
@@ -53,13 +54,16 @@ public final class EncounterReinforcements {
     public void begin(List<LivingEntity> initial) {
         clear();
         for (LivingEntity root : initial) {
-            var ids = MobCatalog.bossOptions(EntityType.getKey(root.getType())).phaseMobs();
+            var options = MobCatalog.bossOptions(EntityType.getKey(root.getType()));
+            var ids = options.phaseMobs();
+            if (options.fusionResult() != null) pendingFusions.merge(options.fusionResult(), 1, Integer::sum);
             if (!ids.isEmpty()) roots.add(root.getUUID());
             for (var id : ids) phases.put(id, root);
         }
     }
 
     public boolean retainsEnvironment(LivingEntity root) { return roots.contains(root.getUUID()); }
+    public boolean missingFusion() { return !pendingFusions.isEmpty(); }
 
     public void discover(UUID run, Consumer<Mob> accept) {
         var center = session.bounds().center();
@@ -83,6 +87,7 @@ public final class EncounterReinforcements {
             data.putUUID("spiral_abyss_host", session.host());
             mob.setPersistenceRequired();
             if (root != null) {
+                pendingFusions.computeIfPresent(EntityType.getKey(mob.getType()), (id, count) -> count == 1 ? null : count - 1);
                 data.putBoolean(WaveSpawner.BOSS_TAG, true);
                 data.putString(PHASE_BOSS, EntityType.getKey(root.getType()).toString());
                 inheritScaling(root, mob);
@@ -134,5 +139,5 @@ public final class EncounterReinforcements {
         AbyssPlatform.data(phase).putDouble(WaveSpawner.DAMAGE_TAG, AbyssPlatform.data(root).getDouble(WaveSpawner.DAMAGE_TAG));
     }
 
-    public void clear() { phases.clear(); roots.clear(); }
+    public void clear() { phases.clear(); roots.clear(); pendingFusions.clear(); }
 }

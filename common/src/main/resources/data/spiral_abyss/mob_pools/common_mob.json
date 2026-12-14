@@ -90,8 +90,8 @@
   "eeeabsmobs:immortal_skeleton",
   "eeeabsmobs:immortal_archer",
   "eeeabsmobs:immortal_mage",
-  "annoyingvillagers:low_herobrine_clone",
-  "annoyingvillagers:low_shadow_herobrine_clone",
+  "herobrine_vessels:low_herobrine_clone",
+  "herobrine_vessels:low_shadow_herobrine_clone",
   "eeeabsmobs:relic_observer",
   "eeeabsmobs:immortal_warrior",
   "eeeabsmobs:immortal_knight",
@@ -130,5 +130,8 @@
   "antarchy:worm",
   "undergarden:nargoyle",
   "undergarden:sploogie",
-  "undergarden:forgotten"
+  "undergarden:forgotten",
+  "terramity:royal_gnome",
+  "terramity:elite_skeleton",
+  "terramity:simple_turret"
 ]

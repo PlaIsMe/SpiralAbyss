@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    {"id": "annoyingvillagers:null_sword", "required": false},
-    {"id": "annoyingvillagers:null_axe", "required": false},
-    {"id": "annoyingvillagers:null_pickaxe", "required": false},
-    {"id": "annoyingvillagers:null_shovel", "required": false},
-    {"id": "annoyingvillagers:null_hoe", "required": false}
+    {"id": "herobrine_vessels:null_sword", "required": false},
+    {"id": "herobrine_vessels:null_axe", "required": false},
+    {"id": "herobrine_vessels:null_pickaxe", "required": false},
+    {"id": "herobrine_vessels:null_shovel", "required": false},
+    {"id": "herobrine_vessels:null_hoe", "required": false}
   ]
 }

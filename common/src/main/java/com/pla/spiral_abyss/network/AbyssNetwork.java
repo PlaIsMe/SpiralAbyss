@@ -23,6 +23,7 @@ import com.pla.spiral_abyss.encounter.RewardPool;
 import com.pla.spiral_abyss.encounter.RewardPreviews;
 import com.pla.spiral_abyss.encounter.challenge.Challenge;
 import com.pla.spiral_abyss.encounter.data.FloorCatalog;
+import com.pla.spiral_abyss.encounter.data.FloorDefinition;
 import com.pla.spiral_abyss.world.AbyssDimension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -260,21 +261,23 @@ public final class AbyssNetwork {
             int[] stars = progress.waveStars(definition.number());
             for (int index = 0; index < definition.waves().size(); index++) {
                 Map<ResourceLocation, Integer> counts = new LinkedHashMap<>();
+                List<FloorDefinition.Enemy> lineup = List.of();
                 try {
-                    parties.cycleLineup(definition.number(), index + 1, definition.waves().get(index))
+                    lineup = parties.cycleLineup(definition.number(), index + 1, definition.waves().get(index));
+                    MobCatalog.initialEnemies(lineup)
                             .forEach(enemy -> counts.merge(enemy.id(), enemy.count(), Integer::sum));
                 } catch (IllegalArgumentException ex) {
                     LogUtils.getLogger().warn("Cannot preview Abyss floor {} wave {}: {}", definition.number(), index + 1, ex.getMessage());
                 }
-                int wavePopulation = counts.values().stream().mapToInt(Integer::intValue).sum();
-                floorEnemies.addAll(counts.keySet());
+                int wavePopulation = lineup.stream().mapToInt(FloorDefinition.Enemy::count).sum();
+                lineup.forEach(enemy -> floorEnemies.add(enemy.id()));
                 List<Component> objectives = challenges.isEmpty()
                         ? List.of(Component.translatable("message.spiral_abyss.challenges_unavailable"))
                         : challenges.stream().map(challenge -> challenge.description(wavePopulation)).toList();
                 waves.add(new WavePreview(index + 1, stars[index], counts.entrySet().stream()
                         .map(entry -> new EnemyPreview(entry.getKey(), entry.getValue(),
-                                AbyssRejection.isRejected(player, definition.number(), entry.getKey()),
-                                MobCatalog.bossOptions(entry.getKey()).previewAnimation()))
+                                AbyssRejection.isRejected(player, definition.number(), MobCatalog.encounterRoot(entry.getKey())),
+                                MobCatalog.bossOptions(MobCatalog.encounterRoot(entry.getKey())).previewAnimation()))
                         .toList(), objectives));
             }
             floors.add(new FloorPreview(definition.number(), waves, rewards.floor(definition.rewards(), floorEnemies)));
